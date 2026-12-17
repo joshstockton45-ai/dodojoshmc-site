@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BO3 console_mp.log Checker - Find Your Script Error - DodoJosh</title>
+  <meta name="description" content="Paste or drop your Black Ops 3 console_mp.log and it shows you the main script error, the file and line it broke on, and how to fix common ones. Runs in your browser, nothing gets uploaded.">
+  <meta name="keywords" content="console_mp.log, BO3 script error, BO3 log checker, BO3 call stack, BO3 mod tools error, BO3 custom zombies error, black ops 3 script error">
+  <link rel="canonical" href="https://dodojoshmc.wiki/bo3-log-checker">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="BO3 console_mp.log Checker">
+  <meta property="og:description" content="Drop your console_mp.log in and see where your BO3 map or mod broke.">
+  <meta property="og:url" content="https://dodojoshmc.wiki/bo3-log-checker">
+  <meta property="og:image" content="https://dodojoshmc.wiki/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=13">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dodojoshmc.wiki/" },
+    { "@type": "ListItem", "position": 2, "name": "Log Checker", "item": "https://dodojoshmc.wiki/bo3-log-checker" }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "BO3 console_mp.log Checker",
+   "url": "https://dodojoshmc.wiki/bo3-log-checker",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any",
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+   "author": { "@id": "https://dodojoshmc.wiki/#dodojosh" }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="bo3-log-checker.html" class="active">Log Checker<small>find the error in console_mp.log</small></a>
+          <a href="bo3-custom-powerups.html">Custom Power-Ups<small>more drops + pickup fixes</small></a>
+          <a href="bo3-dev-commands.html">Dev Commands<small>test your map fast</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>BO3 Log Checker</h1>
+    <p class="hero-sub">drop your console_mp.log in here and it'll show you the error that matters, the file and the line it broke on. no more scrolling through 10,000 lines 🔍</p>
+  </section>
+
+  <main class="tools-page lc-page">
+
+    <section class="lc-input">
+      <div class="lc-drop" id="lc-drop">
+        <textarea id="lc-text" spellcheck="false" placeholder="paste your console_mp.log here, or drag the file onto this box..."></textarea>
+        <div class="drop-hint">📄 drop console_mp.log here</div>
+      </div>
+      <div class="lc-buttons">
+        <button class="btn" type="button" id="lc-check">Check my log</button>
+        <label class="btn btn-ghost lc-file">📂 open the file<input type="file" id="lc-file" accept=".log,.txt" hidden></label>
+        <button class="chip" type="button" id="lc-clear">clear</button>
+        <span class="form-small lc-private">🔒 it all runs in your browser. your log never gets uploaded anywhere.</span>
+      </div>
+    </section>
+
+    <section id="lc-results" class="lc-results" hidden aria-live="polite"></section>
+
+    <section class="guide-box" id="where">
+      <h2>📁 Where's my console_mp.log?</h2>
+      <ol>
+        <li>In Steam, right click <b>Call of Duty: Black Ops III</b> &gt; <b>Properties</b>, and in <b>Launch Options</b> put: <code>+set developer 2 +set logfile 2</code></li>
+        <li>Play until the error, crash or lag happens, then close the game.</li>
+        <li>The log is in your Black Ops III folder, e.g. <code>steamapps\common\Call of Duty Black Ops III\console_mp.log</code>. In Steam: right click the game &gt; <b>Manage</b> &gt; <b>Browse local files</b>.</li>
+        <li>Drag it onto the box above. It gets replaced every time you start the game, so grab it straight after.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="cat-title">🧠 How to read the results</h2>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Start with the first script error</h3>
+          <p>one error can cause loads more after it. fix the first one, link, test again, then check a new log.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>The top line of the call stack is where it broke</h3>
+          <p>the lines under it are what called it. if the top one is a treyarch script (like <code>_zm_powerups.gsc</code>), the real problem is usually the first custom script further down. the checker marks that one for you.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">3</span>
+        <div>
+          <h3>Errors that repeat = lag</h3>
+          <p>an error that shows up 100s of times causes stutter and "Connection Interrupted", even if the game keeps going.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">4</span>
+        <div>
+          <h3>"Could not find..." is usually fine</h3>
+          <p>missing weapons, fx and sounds are normally warnings, not crashes. weapon packs list loads of stuff your map doesn't have. only worry if something you actually use is missing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="script-help">
+      <h2>🛠️ Still stuck?</h2>
+      <p>look your error up on the <a href="bo3-mod-tools-errors.html">errors page</a>, or post the result in <b>modding-help</b> on the Discord.</p>
+      <a class="btn" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Join the Discord</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="bo3-mod-tools-guide.html">BO3 Mod Tools Guide</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="logcheck.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>
