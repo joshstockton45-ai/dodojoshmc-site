@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dodojoshmc.wiki/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://dodojoshmc.wiki/vortex-menu</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://dodojoshmc.wiki/bo3-mod-tools-guide</loc>
@@ -36,4 +36,6 @@
   <url><loc>https://dodojoshmc.wiki/bo3-gsc-tools</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://dodojoshmc.wiki/community</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://dodojoshmc.wiki/submit</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://dodojoshmc.wiki/bo3-custom-powerups</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://dodojoshmc.wiki/bo3-dev-commands</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

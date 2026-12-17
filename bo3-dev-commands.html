@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BO3 Zombies Dev Commands: Test Your Custom Map Fast - DodoJosh</title>
+  <meta name="description" content="Free dev commands script for Black Ops 3 custom zombies maps. Use /modvar in the console for god mode, points, round skip, perks, weapons, power-ups and teleporting while you test your map.">
+  <meta name="keywords" content="BO3 dev commands, BO3 console commands zombies, BO3 modvar, BO3 god mode custom map, BO3 round skip, BO3 mod tools testing, BO3 GSC">
+  <link rel="canonical" href="https://dodojoshmc.wiki/bo3-dev-commands">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="BO3 Zombies Dev Commands: Test Your Custom Map Fast">
+  <meta property="og:description" content="God mode, points, round skip, perks, weapons and teleporting from the console while you test your BO3 custom zombies map.">
+  <meta property="og:url" content="https://dodojoshmc.wiki/bo3-dev-commands">
+  <meta property="og:image" content="https://dodojoshmc.wiki/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dodojoshmc.wiki/" },
+    { "@type": "ListItem", "position": 2, "name": "BO3 Dev Commands", "item": "https://dodojoshmc.wiki/bo3-dev-commands" }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "BO3 Zombies Dev Commands: Test Your Custom Map Fast",
+   "url": "https://dodojoshmc.wiki/bo3-dev-commands",
+   "author": { "@id": "https://dodojoshmc.wiki/#dodojosh" },
+   "publisher": { "@id": "https://dodojoshmc.wiki/#dodojosh" },
+   "inLanguage": "en",
+   "about": "Testing Black Ops 3 custom zombies maps"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="bo3-custom-powerups.html">Custom Power-Ups<small>more drops + pickup fixes</small></a>
+          <a href="bo3-dev-commands.html" class="active">Dev Commands<small>test your map fast</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>BO3 Zombies Dev Commands</h1>
+    <p class="hero-sub">stop playing 20 rounds every time you want to test one thing on your map. god mode, points, round skip, teleport, all from the console 🧪</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#setup">Set it up</a>
+      <a href="#use">How to use it</a>
+      <a href="#commands">Every command</a>
+      <a href="#binds">Key binds</a>
+      <a href="#publish">Before you publish</a>
+    </nav>
+  </section>
+
+  <main class="tools-page">
+
+    <section class="guide-box">
+      <h2>⚡ The short version</h2>
+      <ul>
+        <li>It's one free script, <code>zm_dev_commands.gsc</code>, that you add to your map while you're making it.</li>
+        <li>Open the console with <kbd>~</kbd> and type <code>/modvar dev god</code>, <code>/modvar dev round:20</code> and so on.</li>
+        <li>Only the <b>host</b> can use it.</li>
+        <li><b>Turn it off before you publish</b>, or everyone who plays your map can use it too.</li>
+      </ul>
+      <p style="margin-top:14px"><a class="btn" href="downloads/zm_dev_commands.gsc" download>⬇ Download zm_dev_commands.gsc</a></p>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="setup">1. Set it up</h2>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Copy the script into your map</h3>
+          <p>Put <code>zm_dev_commands.gsc</code> in <code>usermaps\zm_yourmap\scripts\zm\</code></p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>Add it to your zone file</h3>
+          <p>In <code>usermaps\zm_yourmap\zone_source\zm_yourmap.zone</code> add:</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>scriptparsetree,scripts/zm/zm_dev_commands.gsc</code></pre></div>
+      <div class="guide-step">
+        <span class="num">3</span>
+        <div>
+          <h3>Add 2 lines to your main GSC</h3>
+          <p>In <code>usermaps\zm_yourmap\scripts\zm\zm_yourmap.gsc</code>:</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// at the top, with the other #using lines
+#using scripts\zm\zm_dev_commands;
+
+// inside function main(), after zm_usermap::main();
+zm_dev_commands::init();</code></pre></div>
+      <div class="guide-step">
+        <span class="num">4</span>
+        <div>
+          <h3>Link the map</h3>
+          <p>No compile needed. When you load in you'll see <b>DEV COMMANDS ON - type /modvar dev help in the console</b>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="use">2. How to use it</h2>
+      <p class="note">Open the console with <kbd>~</kbd> (the key under Esc) and type:</p>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>/modvar dev god
+/modvar dev points:50000
+/modvar dev round:20
+/modvar dev perks
+/modvar dev zone:12</code></pre></div>
+      <ul class="note">
+        <li><b>Why /modvar and not /set?</b> Retail BO3 blocks <code>/set</code> for custom variables, so mods and custom maps have to use <code>/modvar</code>.</li>
+        <li><b>Commands with a number or name:</b> use <code>:</code> instead of a space, like <code>points:50000</code>. Or put the whole thing in quotes: <code>/modvar dev "points 50000"</code></li>
+        <li>Type <code>/modvar dev help</code> in game to see the list.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="commands">3. Every command</h2>
+      <p class="note">Type them after <code>/modvar dev</code>. Anything in &lt;these&gt; is a number or name you pick.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>👤 Player</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>god</code></td><td>god mode on / off</td></tr>
+            <tr><td><code>ammo</code></td><td>infinite ammo on / off</td></tr>
+            <tr><td><code>ufo</code></td><td>hold Jump to fly where you look</td></tr>
+            <tr><td><code>notarget</code></td><td>zombies ignore you</td></tr>
+            <tr><td><code>speed &lt;x&gt;</code></td><td>move speed, e.g. <code>speed:2</code> (1 = normal)</td></tr>
+            <tr><td><code>heal</code></td><td>full health</td></tr>
+            <tr><td><code>down</code></td><td>put yourself in last stand (test revives)</td></tr>
+            <tr><td><code>revive</code></td><td>revive everyone who's down</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>💰 Points + perks</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>points &lt;n&gt;</code></td><td>add points (10000 if you don't give a number)</td></tr>
+            <tr><td><code>maxpoints</code></td><td>4,000,000 points</td></tr>
+            <tr><td><code>nopoints</code></td><td>set your points to 0</td></tr>
+            <tr><td><code>perks</code></td><td>every perk on the map</td></tr>
+            <tr><td><code>perk &lt;name&gt;</code></td><td>one perk, e.g. <code>perk:jugg</code> (part of the name is fine)</td></tr>
+            <tr><td><code>noperks</code></td><td>lose all your perks</td></tr>
+            <tr><td><code>listperks</code></td><td>show every perk name on this map</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>🔫 Weapons</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>give &lt;name&gt;</code></td><td>give a weapon by its name</td></tr>
+            <tr><td><code>pap</code> / <code>unpap</code></td><td>pack-a-punch or un-pack the gun in your hands</td></tr>
+            <tr><td><code>maxammo</code></td><td>refill every gun and grenades</td></tr>
+            <tr><td><code>weapon</code></td><td>show the name of the gun you're holding</td></tr>
+            <tr><td><code>listweapons</code></td><td>show every weapon name on this map</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>🧟 Zombies + rounds</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>round &lt;n&gt;</code></td><td>jump to round n</td></tr>
+            <tr><td><code>next</code></td><td>next round</td></tr>
+            <tr><td><code>killall</code></td><td>kill every zombie</td></tr>
+            <tr><td><code>nospawn</code></td><td>stop / start zombie spawning</td></tr>
+            <tr><td><code>freeze</code></td><td>freeze / unfreeze every zombie</td></tr>
+            <tr><td><code>onehit</code></td><td>every zombie dies in one hit</td></tr>
+            <tr><td><code>zspeed &lt;speed&gt;</code></td><td>walk, run or sprint</td></tr>
+            <tr><td><code>spawnmore &lt;n&gt;</code></td><td>add n zombies to this round (24 if you don't say)</td></tr>
+            <tr><td><code>zombies</code></td><td>show alive, still to spawn and the round</td></tr>
+            <tr><td><code>bring</code></td><td>teleport every zombie to your crosshair</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>⚡ Power-ups</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>powerup &lt;name&gt;</code></td><td>drop a power-up, e.g. <code>powerup:full_ammo</code> or <code>powerup:nuke</code></td></tr>
+            <tr><td><code>listpowerups</code></td><td>show every power-up name on this map</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>🗺️ Map</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>power</code></td><td>turn the power on</td></tr>
+            <tr><td><code>doors</code></td><td>open every door and debris</td></tr>
+            <tr><td><code>zone &lt;name or number&gt;</code></td><td>teleport to a zone, e.g. <code>zone:12</code> or <code>zone:start</code></td></tr>
+            <tr><td><code>tp</code></td><td>teleport to where you're looking</td></tr>
+            <tr><td><code>tp &lt;x&gt; &lt;y&gt; &lt;z&gt;</code></td><td>teleport to a position</td></tr>
+            <tr><td><code>pos</code></td><td>show your position, angle and zone (really handy for Radiant)</td></tr>
+            <tr><td><code>poshud</code></td><td>live X / Y / Z on screen</td></tr>
+            <tr><td><code>save</code> / <code>load</code></td><td>save your position, then go back to it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="binds">4. Key binds (optional)</h2>
+      <p class="note">Type these once in the console and you can test with one key press. <code>/writeconfig</code> saves them so you don't have to type them again.</p>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>/bind F1 "modvar dev god"
+/bind F2 "modvar dev ufo"
+/bind F3 "modvar dev points:100000"
+/bind F4 "modvar dev next"
+/bind F5 "modvar dev killall"
+/bind F6 "modvar dev perks"
+/bind F7 "modvar dev pap"
+/bind F8 "modvar dev maxammo"
+/bind F9 "modvar dev poshud"
+/bind F10 "modvar dev power"
+/bind F11 "modvar dev doors"
+/writeconfig</code></pre></div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="publish">5. Before you publish: turn it OFF ⚠️</h2>
+      <p class="note">If you forget, anyone who plays your map can give themselves god mode and skip rounds. Open <code>zm_dev_commands.gsc</code> and change:</p>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>#define DEV_ENABLED     true
+
+// to
+
+#define DEV_ENABLED     false</code></pre></div>
+      <p class="note">Then <b>Link</b> again. Or just delete the <code>zm_dev_commands::init();</code> line from your main GSC.</p>
+      <p class="note">Want something players can use on any map instead? That's what my <a href="vortex-menu.html">Vortex Menu</a> mod is for.</p>
+    </section>
+
+    <section class="script-help">
+      <h2>🛠️ Stuck?</h2>
+      <p>Errors after adding it? Check <a href="bo3-mod-tools-errors.html">the errors guide</a>, or post in <b>modding-help</b> on the Discord with the lines from <code>console_mp.log</code>.</p>
+      <a class="btn" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Join the Discord</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="bo3-mod-tools-guide.html">BO3 Mod Tools Guide</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="guides.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>

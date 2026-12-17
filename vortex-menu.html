@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://dodojoshmc.wiki/images/01_vortex_menu.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -54,6 +54,20 @@
    "author": {
     "@id": "https://dodojoshmc.wiki/#dodojosh"
    }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    { "@type": "Question", "name": "Is Vortex Menu free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it's 100% free. Subscribe to it on the Steam Workshop." } },
+    { "@type": "Question", "name": "How do I open Vortex Menu in BO3?", "acceptedAnswer": { "@type": "Answer", "text": "Press Aim + Knife. On keyboard that's right click + V, on controller L2 + R3." } },
+    { "@type": "Question", "name": "Does Vortex Menu work on custom zombies maps?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it works on the Treyarch maps and most custom zombies maps from the Steam Workshop. Custom perks and power-ups show up in the menu too." } },
+    { "@type": "Question", "name": "Can I use Vortex Menu with another BO3 mod?", "acceptedAnswer": { "@type": "Answer", "text": "No. Black Ops 3 can only load one mod at a time, but you can still use it on any custom map." } },
+    { "@type": "Question", "name": "Can I play with Vortex Menu online?", "acceptedAnswer": { "@type": "Answer", "text": "You can play solo or in a lobby with friends. BO3 mods don't work in public matchmaking." } },
+    { "@type": "Question", "name": "Does Vortex Menu work in co-op?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The host can give it to anyone, and toggles are per player." } },
+    { "@type": "Question", "name": "Vortex Menu won't open on a map", "acceptedAnswer": { "@type": "Answer", "text": "Check Vortex Menu is loaded in Mods and you're the host. A few custom maps change the script it loads from; report the map on the Discord." } },
+    { "@type": "Question", "name": "Does Vortex Menu save my settings?", "acceptedAnswer": { "@type": "Answer", "text": "Your colour and layout stay after a restart or a new map, but reset when you close BO3. Only the host's settings are saved." } },
+    { "@type": "Question", "name": "The Vortex Menu update isn't showing", "acceptedAnswer": { "@type": "Answer", "text": "Restart BO3. If it's still old, unsubscribe, wait a few seconds and subscribe again." } }
+   ]
   }
  ]
 }
@@ -84,6 +98,8 @@
           <a href="submit.html">Submit<small>send in your own stuff</small></a>
           <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
           <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="bo3-custom-powerups.html">Custom Power-Ups<small>more drops + pickup fixes</small></a>
+          <a href="bo3-dev-commands.html">Dev Commands<small>test your map fast</small></a>
           <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
         </div>
       </div>
@@ -134,6 +150,18 @@
         <div class="card-icon">💾</div>
         <h3>Remembers you</h3>
         <p>your colour and layout stay after a restart. plus loads of bug fixes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIDEO ===== -->
+  <section class="section" id="video">
+    <h2 class="reveal">📺 See it in action</h2>
+    <div class="video-grid one">
+      <div class="video-card reveal">
+        <button class="yt" type="button" data-id="EWBATJ22JV8" aria-label="Play: I Made a FREE BO3 Zombies Mod Menu"><span class="play"></span></button>
+        <h3>I Made a FREE BO3 Zombies Mod Menu</h3>
+        <p>this video is from an older version with 177 options. it's got 270+ now, and a new look.</p>
       </div>
     </div>
   </section>
@@ -309,6 +337,26 @@
     <h2 class="reveal">❓ Questions</h2>
     <div class="faq">
       <details class="reveal">
+        <summary>is it free?</summary>
+        <p>yep, 100% free. just subscribe on the steam workshop.</p>
+      </details>
+      <details class="reveal">
+        <summary>how do i open it?</summary>
+        <p>press <kbd>Aim</kbd> + <kbd>Knife</kbd>. on keyboard that's <kbd>right click</kbd> + <kbd>V</kbd>, on controller <kbd>L2</kbd> + <kbd>R3</kbd>. all the buttons are in the <a href="#controls">controls</a> table.</p>
+      </details>
+      <details class="reveal">
+        <summary>does it work on custom maps?</summary>
+        <p>yeah, it works on the treyarch maps and most custom zombies maps from the workshop. custom perks and power-ups show up in the menu too.</p>
+      </details>
+      <details class="reveal">
+        <summary>can i use it with another mod?</summary>
+        <p>no, bo3 can only load one mod at a time. you can still use it on any custom map though, maps aren't mods.</p>
+      </details>
+      <details class="reveal">
+        <summary>can i play it online?</summary>
+        <p>you can play it solo or in a lobby with your mates. bo3 mods don't work in public matchmaking, that's just how bo3 is.</p>
+      </details>
+      <details class="reveal">
         <summary>does it work in co-op?</summary>
         <p>yeah. the host can give it to anyone, and toggles are per player, so your mate's god mode doesn't turn on for you.</p>
       </details>
@@ -445,6 +493,7 @@
   </script>
   <script src="cookie-notice.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="video.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

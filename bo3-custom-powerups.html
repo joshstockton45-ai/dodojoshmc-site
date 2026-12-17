@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BO3 Custom Power-Ups Guide: More Drops + Pickup Fixes (Zombies) - DodoJosh</title>
+  <meta name="description" content="How power-up drops work in Black Ops 3 zombies mod tools, how to get more drops on your custom map, and how to fix Connection Interrupted when picking up custom power-ups.">
+  <meta name="keywords" content="BO3 custom power-ups, BO3 power-up drop rate, BO3 more power-ups, BO3 Connection Interrupted power-up, BO3 free pack a punch power-up, BO3 mod tools power-ups, BO3 GSC">
+  <link rel="canonical" href="https://dodojoshmc.wiki/bo3-custom-powerups">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="BO3 Custom Power-Ups Guide: More Drops + Pickup Fixes">
+  <meta property="og:description" content="Get more power-up drops on your BO3 custom zombies map, and fix Connection Interrupted when picking up custom power-ups.">
+  <meta property="og:url" content="https://dodojoshmc.wiki/bo3-custom-powerups">
+  <meta property="og:image" content="https://dodojoshmc.wiki/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dodojoshmc.wiki/" },
+    { "@type": "ListItem", "position": 2, "name": "BO3 Custom Power-Ups", "item": "https://dodojoshmc.wiki/bo3-custom-powerups" }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "BO3 Custom Power-Ups Guide: More Drops + Pickup Fixes",
+   "url": "https://dodojoshmc.wiki/bo3-custom-powerups",
+   "author": { "@id": "https://dodojoshmc.wiki/#dodojosh" },
+   "publisher": { "@id": "https://dodojoshmc.wiki/#dodojosh" },
+   "inLanguage": "en",
+   "about": "Black Ops 3 zombies custom power-ups"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="bo3-custom-powerups.html" class="active">Custom Power-Ups<small>more drops + pickup fixes</small></a>
+          <a href="bo3-dev-commands.html">Dev Commands<small>test your map fast</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>BO3 Custom Power-Ups Guide</h1>
+    <p class="hero-sub">more power-up drops on your map, and the fixes i needed to stop custom power-ups breaking my zombies maps ⚡</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#how">How drops work</a>
+      <a href="#more">More drops</a>
+      <a href="#lag">Pickup lag fix</a>
+      <a href="#pap">Free PaP fix</a>
+      <a href="#where">Where to get them</a>
+    </nav>
+  </section>
+
+  <main class="tools-page">
+
+    <section class="guide-box">
+      <h2>⚡ The short version</h2>
+      <ul>
+        <li>Drops get <b>rarer every time one drops</b>, so maps with only a few zombies per round run dry. <a href="#more">Lower the target</a> to fix it.</li>
+        <li><b>Lag spike or "Connection Interrupted"</b> when you grab a custom power-up? It's a missing stat. <a href="#lag">Here's the fix.</a></li>
+        <li>The <b>free Pack-a-Punch</b> power-up can leave you with <b>no gun</b>. <a href="#pap">Swap in a safe pickup.</a></li>
+        <li>Everything here goes in your map's main GSC: <code>usermaps\zm_yourmap\scripts\zm\zm_yourmap.gsc</code>. Then <b>Link</b> (no compile needed).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="how">1. How power-up drops work</h2>
+      <p class="note">This took me ages to work out, so here's the simple version:</p>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Drops come from points, not luck</h3>
+          <p>A power-up drops when everyone's points earned go past a <b>target</b>. The target starts at <b>2000</b>.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>The target goes up after every drop</h3>
+          <p>Every drop makes the next target about <b>14% bigger</b>. On normal maps that's fine, there are loads of zombies to kill.</p>
+          <p>On tower maps, challenge maps or anything with a small zombie count per round, you just stop getting drops after a few rounds.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">3</span>
+        <div>
+          <h3>There's a max per round</h3>
+          <p>Normally only <b>4</b> power-ups can drop in one round, no matter what.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="more">2. Get more power-up drops</h2>
+      <p class="note">I use this on my tower maps. It keeps the target low every round and gives each kill a small extra chance to drop something. The normal drop code still does the spawning, so drops still only land inside the playable area and still stop at the max.</p>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Add these 2 lines in main()</h3>
+          <p>Put them right after <code>zm_usermap::main();</code>:</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>level.custom_zombie_powerup_drop = &amp;dodo_powerup_drop_chance;
+level thread dodo_powerup_drops();</code></pre></div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>Paste these 2 functions anywhere in the file</h3>
+          <p>Outside of <code>main()</code>. It needs <code>#using scripts\shared\flag_shared;</code> at the top, which every usermap already has.</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// keeps the points target low every round
+function dodo_powerup_drops()
+{
+    level endon( "end_game" );
+
+    // wait for the normal power-up code to set itself up first, or it overwrites these
+    level flag::wait_till( "begin_spawning" );
+
+    while ( true )
+    {
+        level.zombie_vars[ "zombie_powerup_drop_increment" ]     = 1000;   // points between drops (normal 2000)
+        level.zombie_vars[ "zombie_powerup_drop_max_per_round" ] = 5;      // most drops in one round (normal 4)
+
+        level waittill( "start_of_round" );
+    }
+}
+
+// runs every time a zombie dies. gives each kill an extra 4% chance to drop something,
+// on top of the normal drops.
+function dodo_powerup_drop_chance( v_drop_point )
+{
+    if ( RandomInt( 100 ) &lt; 4 )
+    {
+        level.zombie_vars[ "zombie_drop_item" ] = 1;
+    }
+    return false;   // false = let the normal drop code carry on
+}</code></pre></div>
+      <p class="note">Change the numbers to taste: <b>1000</b> = points between drops, <b>5</b> = most per round, <b>4</b> = extra % chance per kill. Don't go mad, 100s of drops makes the map boring fast.</p>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="lag">3. Fix "Connection Interrupted" when picking up a power-up</h2>
+      <div class="guide-step">
+        <span class="num">?</span>
+        <div>
+          <h3>What's going on</h3>
+          <p>Every pickup adds 1 to a stat called <code>&lt;powerup name&gt;_pickedup</code>. Custom power-ups never create that stat, so every pickup throws this script error:</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>pair 'undefined' and '1' has unmatching types 'undefined' and 'int'</code></pre></div>
+      <p class="note">Each error is a lag spike, you can get "Connection Interrupted", and the rest of the pickup code gets cut off. It happens with lots of custom power-ups, like money, fast feet, time warp and free Pack-a-Punch.</p>
+
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>The quick fix (1 line)</h3>
+          <p>In <code>main()</code>, after <code>zm_usermap::main();</code>. It turns stat recording off completely:</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>level.zm_disable_recording_stats = true;</code></pre></div>
+
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>The better fix (keeps your other stats)</h3>
+          <p>This one creates the missing stats at 0 for every player when they spawn, so kills, downs and revives still count. Make sure you have <code>#using scripts\shared\callbacks_shared;</code> at the top, then add this in <code>main()</code> after <code>zm_usermap::main();</code>:</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>callback::on_spawned( &amp;init_powerup_stats );</code></pre></div>
+      <p class="note">And paste this function anywhere in the file:</p>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>function init_powerup_stats()
+{
+    if ( !isDefined( self.pers ) )
+        return;
+
+    if ( !isDefined( self.pers[ "drops" ] ) )
+        self.pers[ "drops" ] = 0;
+
+    foreach ( a_list in array( level.zombie_powerups, level._custom_powerups ) )
+    {
+        if ( !isDefined( a_list ) )
+            continue;
+
+        foreach ( str_name in GetArrayKeys( a_list ) )
+        {
+            str_stat = str_name + "_pickedup";
+            if ( !isDefined( self.pers[ str_stat ] ) )
+                self.pers[ str_stat ] = 0;
+        }
+    }
+}</code></pre></div>
+      <p class="note">Use <b>one</b> of the two fixes, not both. Still lagging? Check <code>console_mp.log</code>, there's more on that in <a href="bo3-mod-tools-errors.html">the errors guide</a>.</p>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="pap">4. Free Pack-a-Punch power-up: stop it taking your gun</h2>
+      <div class="guide-step">
+        <span class="num">?</span>
+        <div>
+          <h3>The bug</h3>
+          <p>The free Pack-a-Punch power-up (by ZoekMeMaar) takes your gun away <b>first</b> and gives the packed one after. If you've only got one gun, like the starting pistol, and the give goes wrong, you're left with nothing.</p>
+          <p>This swaps in a safe pickup: it gives the packed gun first, checks you really have it, and only then takes the old one. If anything fails, you keep your gun.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Check these are at the top of your GSC</h3>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>#using scripts\shared\flag_shared;
+#using scripts\zm\_zm_equipment;
+#using scripts\zm\_zm_utility;
+#using scripts\zm\_zm_weapons;
+#insert scripts\zm\_zm_utility.gsh;</code></pre></div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>Add this at the end of main()</h3>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>level thread dodo_free_pap_fix_init();</code></pre></div>
+      <div class="guide-step">
+        <span class="num">3</span>
+        <div>
+          <h3>Paste this anywhere in the file</h3>
+          <p>Set <code>DODO_PAP_DEBUG</code> to <code>true</code> if you want to see what it's doing on screen while you test.</p>
+        </div>
+      </div>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>#define DODO_PAP_DEBUG false
+
+function dodo_free_pap_fix_init()
+{
+    level flag::wait_till( "initial_blackscreen_passed" );   // all power-ups are registered by now
+    if ( isdefined( level._custom_powerups ) &amp;&amp; isdefined( level._custom_powerups[ "free_packapunch" ] ) )
+    {
+        level._custom_powerups[ "free_packapunch" ].grab_powerup = &amp;dodo_grab_free_pap;
+    }
+}
+
+function dodo_grab_free_pap( player )
+{
+    w_in = player GetCurrentWeapon();
+    w_in = player zm_weapons::switch_from_alt_weapon( w_in );   // holding the left gun? use the main one
+
+    // can't pack right now (down, drinking a perk, holding nothing, already packed...) - Sam laughs
+    if ( !zm_utility::is_player_valid( player ) || IS_DRINKING( player.is_drinking ) || w_in == level.weaponNone
+        || zm_utility::is_placeable_mine( w_in ) || zm_equipment::is_equipment( w_in )
+        || zm_weapons::is_weapon_upgraded( w_in ) || !zm_weapons::can_upgrade_weapon( w_in ) )
+    {
+        if ( DODO_PAP_DEBUG ) IPrintLnBold( "^3Free PaP: ^7can't pack " + w_in.name + " right now" );
+        player PlayLocalSound( level.zmb_laugh_alias );
+        return;
+    }
+
+    w_up = zm_weapons::get_upgrade_weapon( w_in, zm_weapons::weapon_supports_aat( w_in ) );
+    if ( !isdefined( w_up ) || w_up == level.weaponNone )
+    {
+        if ( DODO_PAP_DEBUG ) IPrintLnBold( "^1Free PaP: ^7" + w_in.name + " has no packed version" );
+        player PlayLocalSound( level.zmb_laugh_alias );
+        return;
+    }
+
+    // if your slots are full the old gun has to go first, otherwise give the packed one into the free slot
+    primaries = player GetWeaponsListPrimaries();
+    if ( primaries.size &gt;= zm_utility::get_player_weapon_limit( player ) )
+    {
+        player TakeWeapon( w_in );
+    }
+    player GiveWeapon( w_up, player CalcWeaponOptions( zm_weapons::get_pack_a_punch_camo_index( undefined ), 0, 0 ) );
+
+    if ( !player HasWeapon( w_up ) )
+    {
+        // didn't work - make sure you still have your old gun
+        if ( !player HasWeapon( w_in ) )
+        {
+            player GiveWeapon( w_in );
+            player GiveStartAmmo( w_in );
+        }
+        player SwitchToWeapon( w_in );
+        if ( DODO_PAP_DEBUG ) IPrintLnBold( "^1Free PaP: ^7couldn't give " + w_up.name + ", you kept " + w_in.name );
+        return;
+    }
+
+    // got the packed gun, now take the old one
+    player TakeWeapon( w_in );
+    player GiveStartAmmo( w_up );
+    player SwitchToWeapon( w_up );
+    player PlayLocalSound( "free_packapunch_vox" );
+    if ( DODO_PAP_DEBUG ) IPrintLnBold( "^3Free PaP: ^7packed " + w_in.name + " into " + w_up.name );
+}</code></pre></div>
+      <p class="note">This only does anything if your map has ZoekMeMaar's free Pack-a-Punch power-up in it (the one named <code>free_packapunch</code>). Without it, it just does nothing.</p>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="where">5. Where to get custom power-ups</h2>
+      <p class="note">I didn't make these, all credit to the people who did. Grab them from their own releases, and follow their install steps (they usually go in <code>share\raw\scripts</code> plus lines in your zone file and main GSC).</p>
+      <div class="guide-box">
+        <ul>
+          <li><b>NSZ</b>: money, fast feet and time warp power-ups.</li>
+          <li><b>ZoekMeMaar</b>: the free Pack-a-Punch power-up.</li>
+          <li><b>HarryBo21</b>: a big pack of perks and power-ups that lots of custom maps use.</li>
+        </ul>
+      </div>
+      <p class="note">Want to test them fast? My <a href="bo3-dev-commands.html">dev commands</a> can drop any power-up on your map with <code>/modvar dev powerup:full_ammo</code>, and <code>listpowerups</code> shows every name your map has. Or try my <a href="bo3-scripts.html">Power-Up Station script</a>.</p>
+    </section>
+
+    <section class="script-help">
+      <h2>🛠️ Stuck?</h2>
+      <p>Post it in <b>modding-help</b> on the Discord with the lines from <code>console_mp.log</code>.</p>
+      <a class="btn" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Join the Discord</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="bo3-mod-tools-guide.html">BO3 Mod Tools Guide</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="guides.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>
