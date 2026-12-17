@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Your BO3 Scripts, Maps and Mods - DodoJosh</title>
+  <meta name="description" content="Made a BO3 zombies script, map or mod? Send it in and it could get added to the site with full credit to you.">
+  <meta name="keywords" content="submit BO3 script, share BO3 mod, BO3 custom zombies community">
+  <link rel="canonical" href="https://dodojoshmc.xyz/submit">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="Submit Your BO3 Scripts, Maps and Mods">
+  <meta property="og:description" content="Send in your BO3 zombies scripts, maps and mods to get them on the site with credit.">
+  <meta property="og:url" content="https://dodojoshmc.xyz/submit">
+  <meta property="og:image" content="https://dodojoshmc.xyz/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dodojoshmc.xyz/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Submit",
+     "item": "https://dodojoshmc.xyz/submit"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html" class="active">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>Submit Your Stuff</h1>
+    <p class="hero-sub">made a bo3 script, map or mod? send it in and if it's good i'll put it on the site with your name on it 🧟</p>
+  </section>
+
+  <main class="tools-page">
+
+    <section>
+      <h2 class="cat-title">📋 How it works</h2>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Fill in the form</h3>
+          <p>Tell me what it is, how to set it up, and paste the code or a link to it.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>I test it</h3>
+          <p>I read through everything and test it in my own map before anything goes up. Stuff that doesn't work or isn't safe won't be added.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">3</span>
+        <div>
+          <h3>It goes on the site with credit</h3>
+          <p>If it's added, your name goes right on it. If you put your Discord, I'll message you when it's live.</p>
+        </div>
+      </div>
+      <p class="note">prefer discord? post it in <b>#submit-a-script-or-asset</b> on the <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">NPC Opinions Zombies discord</a> instead.</p>
+    </section>
+
+    <section>
+      <h2 class="cat-title">📤 Send it in</h2>
+
+      <form class="submit-form" name="submit-stuff" method="POST" action="https://dodo-downloads.dodojosh.workers.dev/submit">
+        <p class="hidden-field"><label>Don't fill this in: <input name="bot-field"></label></p>
+
+        <div class="form-row two">
+          <label>What is it? <span class="req">*</span>
+            <select name="type" required>
+              <option value="">pick one...</option>
+              <option>Script (.gsc / .csc)</option>
+              <option>Map</option>
+              <option>Mod</option>
+              <option>Guide / tutorial</option>
+              <option>Error fix</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Name of it <span class="req">*</span>
+            <input name="title" required maxlength="80" placeholder="e.g. buyable teleporters">
+          </label>
+        </div>
+
+        <div class="form-row two">
+          <label>Credit name <span class="req">*</span>
+            <input name="credit" required maxlength="40" placeholder="the name shown on the site">
+          </label>
+          <label>Discord username <span class="opt">(optional)</span>
+            <input name="discord" maxlength="40" placeholder="so i can tell you when it's up">
+          </label>
+        </div>
+
+        <label>What does it do? <span class="req">*</span>
+          <textarea name="description" required rows="4" maxlength="1500" placeholder="explain it like you're telling a mate. what it does in game, anything cool about it"></textarea>
+        </label>
+
+        <label>How do you set it up? <span class="opt">(optional)</span>
+          <textarea name="setup" rows="4" maxlength="2000" placeholder="radiant kvps, what to add to the main gsc / zone file, sounds or fx it needs..."></textarea>
+        </label>
+
+        <label>Link to it <span class="opt">(steam workshop, github, pastebin, google drive...)</span>
+          <input name="link" type="url" maxlength="300" placeholder="https://">
+        </label>
+
+        <label>Or paste the code here <span class="opt">(optional)</span>
+          <textarea name="code" class="code-box" rows="10" maxlength="20000" spellcheck="false" placeholder="function my_script()&#10;{&#10;    ...&#10;}"></textarea>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="permission" value="yes" required>
+          <span>I made this (or have permission from whoever did), and I'm ok with it going on dodojoshmc.xyz with credit. <span class="req">*</span></span>
+        </label>
+
+        <p class="form-small">Heads up: what you send (including your credit name and Discord username) gets posted in <b>#submit-a-script-or-asset</b> on my Discord. Don't put passwords, emails or anything private in here. See the <a href="privacy.html">Privacy Policy</a>.</p>
+
+        <button class="btn" type="submit">Send it 🚀</button>
+      </form>
+    </section>
+
+    <section class="script-help">
+      <h2>🧟 Need ideas?</h2>
+      <p>Check out the <a href="bo3-scripts.html">free scripts</a> already on the site, or see what's <a href="coming-soon.html">coming soon</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>

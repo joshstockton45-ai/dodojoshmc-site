@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community BO3 Scripts and Assets - DodoJosh</title>
+  <meta name="description" content="Free BO3 zombies GSC scripts from the community: buyable teleporters, fast rounds, perk descriptions, quick restart and dev commands for testing. Tested and credited.">
+  <meta name="keywords" content="BO3 teleporter script, BO3 fast rounds, BO3 perk descriptions, BO3 dev commands, BO3 quick restart, BO3 community scripts, BO3 assets">
+  <link rel="canonical" href="https://dodojoshmc.xyz/community">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="Community BO3 Scripts and Assets">
+  <meta property="og:description" content="Free BO3 zombies GSC scripts from the community: buyable teleporters, fast rounds, perk descriptions, quick restart and dev commands for testing. Tested and credited.">
+  <meta property="og:url" content="https://dodojoshmc.xyz/community">
+  <meta property="og:image" content="https://dodojoshmc.xyz/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dodojoshmc.xyz/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Community Creations",
+     "item": "https://dodojoshmc.xyz/community"
+    }
+   ]
+  },
+  {
+   "@type": "CollectionPage",
+   "name": "Community BO3 Scripts and Assets",
+   "url": "https://dodojoshmc.xyz/community",
+   "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+       "@type": "SoftwareSourceCode",
+       "name": "Teleporters (BO3 GSC script)",
+       "programmingLanguage": "GSC",
+       "author": {
+        "@id": "https://dodojoshmc.xyz/#dodojosh"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+       "@type": "SoftwareSourceCode",
+       "name": "Fast Rounds (BO3 GSC script)",
+       "programmingLanguage": "GSC",
+       "author": {
+        "@id": "https://dodojoshmc.xyz/#dodojosh"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+       "@type": "SoftwareSourceCode",
+       "name": "Perk Descriptions (BO3 GSC script)",
+       "programmingLanguage": "GSC",
+       "author": {
+        "@id": "https://dodojoshmc.xyz/#dodojosh"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+       "@type": "SoftwareSourceCode",
+       "name": "Quick Restart (BO3 GSC script)",
+       "programmingLanguage": "GSC",
+       "author": {
+        "@id": "https://dodojoshmc.xyz/#dodojosh"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+       "@type": "SoftwareSourceCode",
+       "name": "Dev Commands (BO3 GSC script)",
+       "programmingLanguage": "GSC",
+       "author": {
+        "@id": "https://dodojoshmc.xyz/#dodojosh"
+       }
+      }
+     }
+    ]
+   },
+   "author": {
+    "@id": "https://dodojoshmc.xyz/#dodojosh"
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html" class="active">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>Community Creations</h1>
+    <p class="hero-sub">scripts and assets made by the bo3 community. i test every one before it goes up, and all the credit goes to whoever made it 🧟</p>
+    <input id="search" class="search" type="search" placeholder="🔍 search community stuff..." aria-label="Search this page">
+  </section>
+
+  <main class="tools-page">
+
+    <section class="how-install">
+      <h2>🤝 How this works</h2>
+      <ol>
+        <li>Someone sends their script or asset in through the <a href="submit.html">submit page</a> or the Discord</li>
+        <li>I test it in my own map to make sure it works and is safe</li>
+        <li>If it's good, it goes here with their name on it</li>
+        <li>Using something? Credit the person who made it, not me</li>
+      </ol>
+    </section>
+
+    <!-- ============== COMMUNITY SCRIPTS ============== -->
+    <section class="script-cat">
+      <h2 class="cat-title">🧩 Community Scripts</h2>
+      <div class="script-grid">
+
+        <!--
+        TO ADD A SCRIPT: copy this card, take it out of the comment and fill it in.
+        Put the .gsc in downloads/community/ first.
+
+        <article class="script script-card">
+          <div class="sc-head"><span class="sc-icon">🌀</span><div><h3>Script Name</h3><span class="sc-file">file_name.gsc • 00 lines</span></div></div>
+          <p class="sc-author">by <b>CreditName</b></p>
+          <p class="s-desc">What it does in one or two sentences.</p>
+          <ul class="sc-needs">
+            <li>trigger_use: targetname something</li>
+          </ul>
+          <div class="sc-buttons"><a class="btn btn-small" href="downloads/community/file_name.gsc" download>⬇ Download .gsc</a></div>
+        </article>
+        -->
+
+        <article class="script script-card">
+          <div class="sc-head"><span class="sc-icon">🌀</span><div><h3>Teleporters</h3><span class="sc-file">dodo_teleporter.gsc • 80 lines</span></div></div>
+          <p class="sc-author">by <b>DodoJosh</b></p>
+          <p class="s-desc">Buyable teleporters. Hold F, pay, and you're sent to another spot. The same script from my YouTube teleporter guide.</p>
+          <ul class="sc-needs">
+            <li>trigger_use: targetname dodo_teleporter</li>
+            <li>target → a script_struct (landing spot)</li>
+            <li>zombie_cost for the price (optional)</li>
+          </ul>
+          <div class="sc-buttons"><a class="btn btn-small" href="downloads/dodo_teleporter.gsc" download>⬇ Download .gsc</a></div>
+          <details>
+            <summary>View code</summary>
+            <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// dodo_teleporter.gsc  -  by DodoJosh
+// Buyable teleporters. Hold USE on the trigger, pay, and you get sent to the
+// spot it points at. Same script as my YouTube teleporter guide.
+//
+// RADIANT (place as many as you like):
+//   trigger_use
+//       targetname    dodo_teleporter
+//       target        -&gt; a script_struct = where the player lands
+//       zombie_cost   1500        (optional, default is TP_DEFAULT_COST)
+//   script_struct     put it where players land, rotate it the way they should face
+//
+// Want it to go both ways? Make a second trigger at the other end that
+// targets a struct back at the first one.
+//
+// Zone file:  scriptparsetree,scripts/zm/dodo_teleporter.gsc
+// Main GSC:   #using scripts\zm\dodo_teleporter;
+//             dodo_teleporter::init();   (after zm_usermap::main();)
+
+#using scripts\codescripts\struct;
+#using scripts\shared\array_shared;
+#using scripts\zm\_zm_score;
+#using scripts\zm\_zm_utility;
+
+#insert scripts\shared\shared.gsh;
+
+#namespace dodo_teleporter;
+
+#define TP_DEFAULT_COST   750     // used when the trigger has no zombie_cost
+#define TP_COOLDOWN       1       // seconds before the same trigger works again
+
+function init()
+{
+    trigs = GetEntArray( &quot;dodo_teleporter&quot;, &quot;targetname&quot; );
+    array::thread_all( trigs, &amp;teleporter_think );
+}
+
+function private teleporter_think()
+{
+    cost = TP_DEFAULT_COST;
+    if ( isdefined( self.zombie_cost ) )
+        cost = int( self.zombie_cost );
+
+    if ( !isdefined( self.target ) )
+    {
+        IPrintLnBold( &quot;^1dodo_teleporter: a trigger at &quot; + self.origin + &quot; has no target&quot; );
+        return;
+    }
+
+    spot = struct::get( self.target, &quot;targetname&quot; );
+    if ( !isdefined( spot ) )
+    {
+        IPrintLnBold( &quot;^1dodo_teleporter: can&#x27;t find a struct called &quot; + self.target );
+        return;
+    }
+
+    self SetCursorHint( &quot;HINT_NOICON&quot; );
+    self SetHintString( &quot;Hold ^3[{+activate}]^7 to Teleport [Cost: &quot; + cost + &quot;]&quot; );
+
+    while ( true )
+    {
+        self waittill( &quot;trigger&quot;, player );
+
+        if ( !zm_utility::is_player_valid( player ) )
+            continue;
+
+        if ( player.score &lt; cost )
+        {
+            player PlayLocalSound( &quot;zmb_no_cha_ching&quot; );
+            continue;
+        }
+
+        player zm_score::minus_to_player_score( cost );
+        player PlayLocalSound( &quot;zmb_cha_ching&quot; );
+
+        player SetOrigin( spot.origin );
+        player SetPlayerAngles( spot.angles );
+
+        wait TP_COOLDOWN;
+    }
+}</code></pre></div>
+          </details>
+        </article>
+        <article class="script script-card">
+          <div class="sc-head"><span class="sc-icon">⏩</span><div><h3>Fast Rounds</h3><span class="sc-file">fast_rounds.gsc • 133 lines</span></div></div>
+          <p class="sc-author">by <b>DodoJosh</b></p>
+          <p class="s-desc">Quicker rounds. Short breaks, faster spawns, and the last few zombies sprint at you or die on their own, so no more hunting for the last one.</p>
+          <ul class="sc-needs">
+            <li>No Radiant setup</li>
+            <li>Settings at the top of the file</li>
+          </ul>
+          <div class="sc-buttons"><a class="btn btn-small" href="downloads/fast_rounds.gsc" download>⬇ Download .gsc</a></div>
+          <details>
+            <summary>View code</summary>
+            <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// =============================================================================
+//  FAST ROUNDS  -  makes zombies rounds go by quicker (DodoJosh map kit)
+// -----------------------------------------------------------------------------
+//  - no wait before round 1, short break between rounds
+//  - zombies spawn fast and get faster every round
+//  - no more hunting the last zombie: when only a few are left and nobody has
+//    killed anything for a while they SPRINT at you, and if they still aren&#x27;t
+//    dead a bit later they&#x27;re killed so the next round starts
+//  - bosses (Panzers etc) are never touched
+//
+//  SETUP
+//   1) copy this file to   usermaps\&lt;map&gt;\scripts\zm\fast_rounds.gsc
+//   2) &lt;map&gt;.zone:         scriptparsetree,scripts/zm/fast_rounds.gsc
+//   3) &lt;map&gt;.gsc, top:     #using scripts\zm\fast_rounds;
+//      &lt;map&gt;.gsc, in main() AFTER zm_usermap::main(); and after any other
+//      spawn / round settings (this overrides them):
+//                          fast_rounds::init();
+//   4) Link
+// =============================================================================
+
+#using scripts\shared\flag_shared;
+#using scripts\shared\math_shared;
+#using scripts\shared\ai\zombie_utility;
+#using scripts\zm\_zm;
+
+#insert scripts\shared\shared.gsh;
+
+#namespace fast_rounds;
+
+// ---------------- SETTINGS ----------------
+#define FR_ROUND_BREAK          4       // seconds between rounds          (stock 10)
+#define FR_SPAWN_START          0.5     // seconds between spawns, round 1  (stock ~2)
+#define FR_SPAWN_FASTEST        0.1     // fastest it ever gets
+#define FR_SPAWN_SPEEDUP        0.90    // each round the delay is x this (0.90 = 10% faster)
+
+#define FR_LAST_COUNT           4       // &quot;last few&quot; = this many zombies or fewer left in the round
+#define FR_SPRINT_AFTER         15      // seconds with no kills -&gt; the last few sprint at you
+#define FR_KILL_AFTER           30      // seconds with no kills -&gt; the last few die, round ends
+#define FR_KILL_STRAGGLERS      true    // false = they only sprint, never get killed
+// ------------------------------------------
+
+function init()
+{
+    level.zombie_round_start_delay   = 0;                              // round 1 starts straight away
+    level.func_get_zombie_spawn_delay = &amp;spawn_delay;
+    zombie_utility::set_zombie_var( &quot;zombie_between_round_time&quot;, FR_ROUND_BREAK );
+
+    level thread straggler_watch();
+}
+
+function spawn_delay( n_round )
+{
+    n_round = math::clamp( n_round, 1, 100 );
+    n_delay = FR_SPAWN_START * pow( FR_SPAWN_SPEEDUP, n_round - 1 );
+
+    n_players = GetPlayers().size;                                     // a bit faster in co-op
+    if ( n_players &gt; 1 )
+        n_delay *= ( 1.0 - 0.1 * ( n_players - 1 ) );
+
+    return max( n_delay, FR_SPAWN_FASTEST );
+}
+
+// zombies still alive (not bosses)
+function normal_zombies()
+{
+    a = [];
+    foreach ( ai in GetAITeamArray( level.zombie_team ) )
+    {
+        if ( !isDefined( ai ) || !IsAlive( ai ) )
+            continue;
+        if ( IS_TRUE( ai.is_mechz ) || ai.archetype !== &quot;zombie&quot; )
+            continue;
+        a[ a.size ] = ai;
+    }
+    return a;
+}
+
+function straggler_watch()
+{
+    level flag::wait_till( &quot;initial_blackscreen_passed&quot; );
+
+    n_last_left = -1;
+    n_quiet = 0;          // seconds since the last kill
+    b_sprinting = false;
+
+    while ( true )
+    {
+        wait 1;
+
+        a_ai = normal_zombies();
+        n_to_spawn = 0;
+        if ( isDefined( level.zombie_total ) )
+            n_to_spawn = level.zombie_total;
+        n_left = a_ai.size + n_to_spawn;
+
+        // something died (or a new round started) -&gt; reset the timer
+        if ( n_left != n_last_left )
+        {
+            if ( n_left &gt; n_last_left )
+                b_sprinting = false;                                   // new round
+            n_last_left = n_left;
+            n_quiet = 0;
+            continue;
+        }
+
+        // only care when everything has spawned and just a few are left
+        if ( n_to_spawn &gt; 0 || a_ai.size == 0 || a_ai.size &gt; FR_LAST_COUNT )
+        {
+            n_quiet = 0;
+            continue;
+        }
+
+        n_quiet++;
+
+        if ( n_quiet &gt;= FR_SPRINT_AFTER &amp;&amp; !b_sprinting )
+        {
+            foreach ( ai in a_ai )
+                ai zombie_utility::set_zombie_run_cycle( &quot;sprint&quot; );
+            b_sprinting = true;
+        }
+
+        if ( FR_KILL_STRAGGLERS &amp;&amp; n_quiet &gt;= FR_KILL_AFTER )
+        {
+            foreach ( ai in a_ai )
+            {
+                if ( isDefined( ai ) &amp;&amp; IsAlive( ai ) )
+                    ai DoDamage( ai.health + 666, ai.origin );
+            }
+            n_quiet = 0;
+            b_sprinting = false;
+        }
+    }
+}</code></pre></div>
+          </details>
+        </article>
+        <article class="script script-card">
+          <div class="sc-head"><span class="sc-icon">🥤</span><div><h3>Perk Descriptions</h3><span class="sc-file">perk_descriptions.gsc • 270 lines</span></div></div>
+          <p class="sc-author">by <b>DodoJosh</b></p>
+          <p class="s-desc">Look at a perk machine and a little panel shows the perk's name and what it does, in the perk's colour. Shows OWNED if you have it.</p>
+          <ul class="sc-needs">
+            <li>No Radiant setup</li>
+            <li>Works with random perk spots</li>
+          </ul>
+          <div class="sc-buttons"><a class="btn btn-small" href="downloads/perk_descriptions.gsc" download>⬇ Download .gsc</a></div>
+          <details>
+            <summary>View code</summary>
+            <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// perk_descriptions.gsc  -  by DodoJosh
+// Shows a small panel with the perk&#x27;s name and what it does when a player
+// walks up to a perk machine and looks at it. Sits just under the game&#x27;s own
+// &quot;Hold F for ...&quot; prompt, with a dark background and the perk&#x27;s colour.
+//
+// Works with machines placed as prefabs/structs (spawned at runtime) and
+// with random perk locations, because it finds the machines while playing.
+//
+// Put this file in:  usermaps\&lt;your_map&gt;\scripts\zm\perk_descriptions.gsc
+// Zone file:         scriptparsetree,scripts/zm/perk_descriptions.gsc
+// Main GSC:          #using scripts\zm\perk_descriptions;
+//                    perk_descriptions::init();   (after zm_usermap::main();)
+//
+// To change a description or colour, edit the add_desc() lines in init().
+
+#using scripts\shared\callbacks_shared;
+#using scripts\shared\flag_shared;
+#using scripts\shared\util_shared;
+#using scripts\zm\_zm_utility;
+
+#insert scripts\shared\shared.gsh;
+
+#namespace perk_descriptions;
+
+// ---------------------------------------------------------------------------
+// SETTINGS
+// ---------------------------------------------------------------------------
+#define PERK_DESC_RANGE   110    // how close you need to be to the machine
+#define PERK_DESC_LOOK    0.6    // how directly you need to look at it (1 = dead centre)
+#define PANEL_Y           160    // panel height on screen (0 = crosshair, bigger = lower). The game&#x27;s prompt is ~115.
+#define PANEL_W           400    // panel width
+#define PANEL_H           52     // panel height
+#define PANEL_ALPHA       0.6    // background darkness (0 - 1)
+
+function init()
+{
+    level.perk_desc = [];
+
+    // add_desc( part of the perk&#x27;s specialty name, display name, colour (r g b 0-1), description )
+    add_desc( &quot;armorvest&quot;,         &quot;JUGGERNOG&quot;,       ( 1.0, 0.3, 0.3 ),  &quot;More health. Take more hits before going down.&quot; );
+    add_desc( &quot;quickrevive&quot;,       &quot;QUICK REVIVE&quot;,    ( 0.4, 0.8, 1.0 ),  &quot;Revive teammates faster. Solo: revive yourself when downed.&quot; );
+    add_desc( &quot;fastreload&quot;,        &quot;SPEED COLA&quot;,      ( 0.4, 1.0, 0.4 ),  &quot;Reload faster and rebuild barriers faster.&quot; );
+    add_desc( &quot;doubletap&quot;,         &quot;DOUBLE TAP&quot;,      ( 1.0, 0.8, 0.3 ),  &quot;Shoot faster, and every bullet hits twice.&quot; );
+    add_desc( &quot;staminup&quot;,          &quot;STAMIN-UP&quot;,       ( 1.0, 0.85, 0.4 ), &quot;Run faster and sprint for longer.&quot; );
+    add_desc( &quot;additionalprimary&quot;, &quot;MULE KICK&quot;,       ( 0.5, 0.9, 0.5 ),  &quot;Carry a third weapon.&quot; );
+    add_desc( &quot;deadshot&quot;,          &quot;DEADSHOT&quot;,        ( 0.8, 0.8, 0.8 ),  &quot;Aim snaps to heads, with less recoil.&quot; );
+    add_desc( &quot;electriccherry&quot;,    &quot;ELECTRIC CHERRY&quot;, ( 0.4, 0.7, 1.0 ),  &quot;Reloading releases an electric shock around you.&quot; );
+    add_desc( &quot;widowswine&quot;,        &quot;WIDOW&#x27;S WINE&quot;,    ( 0.8, 0.4, 1.0 ),  &quot;Webbing grenades. Getting hit traps nearby zombies in webs.&quot; );
+    add_desc( &quot;phdflopper&quot;,        &quot;PHD FLOPPER&quot;,     ( 0.9, 0.5, 1.0 ),  &quot;No fall or explosive damage. Dive to cause an explosion.&quot; );
+    add_desc( &quot;phd&quot;,               &quot;PHD FLOPPER&quot;,     ( 0.9, 0.5, 1.0 ),  &quot;No fall or explosive damage. Dive to cause an explosion.&quot; );
+    add_desc( &quot;vulture&quot;,           &quot;VULTURE AID&quot;,     ( 0.9, 0.9, 0.4 ),  &quot;See items through walls. Zombies drop extra loot.&quot; );
+    add_desc( &quot;whoswho&quot;,           &quot;WHO&#x27;S WHO&quot;,       ( 0.5, 0.9, 1.0 ),  &quot;When downed, a clone spawns so you can revive yourself.&quot; );
+    add_desc( &quot;tombstone&quot;,         &quot;TOMBSTONE&quot;,       ( 0.7, 0.7, 0.7 ),  &quot;Keep your weapons and perks when you bleed out.&quot; );
+    add_desc( &quot;elemental&quot;,         &quot;ELEMENTAL POP&quot;,   ( 1.0, 0.5, 0.9 ),  &quot;Bullets can trigger a random elemental effect.&quot; );
+    add_desc( &quot;random&quot;,            &quot;WUNDERFIZZ&quot;,      ( 0.6, 0.8, 1.0 ),  &quot;Pay to get a random perk.&quot; );
+
+    callback::on_spawned( &amp;on_player_spawned );
+    level thread find_machines_loop();
+}
+
+function add_desc( key, title, colour, text )
+{
+    d = SpawnStruct();
+    d.key = key;
+    d.title = title;
+    d.colour = colour;
+    d.text = text;
+    level.perk_desc[ level.perk_desc.size ] = d;
+}
+
+// Machines can spawn late (struct prefabs) and move (random locations),
+// so keep the list fresh.
+function find_machines_loop()
+{
+    level endon( &quot;end_game&quot; );
+
+    level.perk_desc_machines = [];
+
+    if ( level flag::exists( &quot;initial_blackscreen_passed&quot; ) )
+    {
+        level flag::wait_till( &quot;initial_blackscreen_passed&quot; );
+    }
+
+    while ( true )
+    {
+        level.perk_desc_machines = GetEntArray( &quot;zombie_vending&quot;, &quot;targetname&quot; );
+        wait 2;
+    }
+}
+
+function get_desc( trig )
+{
+    if ( !isdefined( trig.script_noteworthy ) )
+        return undefined;
+
+    name = ToLower( trig.script_noteworthy );
+    foreach ( d in level.perk_desc )
+    {
+        if ( IsSubStr( name, d.key ) )
+            return d;
+    }
+    return undefined;
+}
+
+// ---------------------------------------------------------------------------
+// per-player panel
+// ---------------------------------------------------------------------------
+function on_player_spawned()
+{
+    self thread desc_hud_think();
+}
+
+function desc_hud_think()
+{
+    self endon( &quot;disconnect&quot; );
+
+    if ( isdefined( self.perk_desc_hud ) )
+        return; // already running (on_spawned runs again after a respawn)
+
+    self create_panel();
+
+    current = undefined;
+    current_owned = false;
+
+    while ( true )
+    {
+        wait 0.1;
+
+        found = undefined;
+        found_trig = undefined;
+
+        if ( zm_utility::is_player_valid( self ) &amp;&amp; isdefined( level.perk_desc_machines ) )
+        {
+            eye = self GetEye();
+            fwd = AnglesToForward( self GetPlayerAngles() );
+
+            foreach ( trig in level.perk_desc_machines )
+            {
+                if ( !isdefined( trig ) )
+                    continue;
+                if ( DistanceSquared( self.origin, trig.origin ) &gt; PERK_DESC_RANGE * PERK_DESC_RANGE )
+                    continue;
+
+                to_machine = VectorNormalize( ( trig.origin + ( 0, 0, 40 ) ) - eye );
+                if ( VectorDot( fwd, to_machine ) &lt; PERK_DESC_LOOK )
+                    continue;
+
+                found = get_desc( trig );
+                if ( isdefined( found ) )
+                {
+                    found_trig = trig;
+                    break;
+                }
+            }
+        }
+
+        if ( isdefined( found ) )
+        {
+            owned = self HasPerk( found_trig.script_noteworthy );
+
+            // only touch the HUD when what we&#x27;re looking at changes
+            if ( !isdefined( current ) || current != found || owned != current_owned )
+            {
+                self show_panel( found, owned );
+                current = found;
+                current_owned = owned;
+            }
+        }
+        else if ( isdefined( current ) )
+        {
+            self hide_panel();
+            current = undefined;
+            current_owned = false;
+        }
+    }
+}
+
+function create_panel()
+{
+    h = SpawnStruct();
+
+    // dark background
+    h.bg = NewClientHudElem( self );
+    set_pos( h.bg, PANEL_Y, 1 );
+    h.bg SetShader( &quot;white&quot;, PANEL_W, PANEL_H );
+    h.bg.color = ( 0, 0, 0 );
+    h.bg.sort = 1;
+
+    // coloured accent line along the top
+    h.bar = NewClientHudElem( self );
+    set_pos( h.bar, PANEL_Y - ( PANEL_H / 2 ) + 1, 1 );
+    h.bar SetShader( &quot;white&quot;, PANEL_W, 3 );
+    h.bar.sort = 2;
+
+    // perk name
+    h.title = NewClientHudElem( self );
+    set_pos( h.title, PANEL_Y - 11, 1.5 );
+    h.title.sort = 3;
+
+    // &quot;OWNED&quot; tag, right side of the title line
+    h.owned = NewClientHudElem( self );
+    set_pos( h.owned, PANEL_Y - 11, 1.1 );
+    h.owned.alignX = &quot;right&quot;;
+    h.owned.x = ( PANEL_W / 2 ) - 10;
+    h.owned.color = ( 0.4, 1, 0.4 );
+    h.owned SetText( &quot;OWNED&quot; );
+    h.owned.sort = 3;
+
+    // description
+    h.text = NewClientHudElem( self );
+    set_pos( h.text, PANEL_Y + 11, 1.15 );
+    h.text.color = ( 0.9, 0.9, 0.9 );
+    h.text.sort = 3;
+
+    self.perk_desc_hud = h;
+}
+
+function set_pos( hud, y, scale )
+{
+    hud.horzAlign = &quot;center&quot;;
+    hud.vertAlign = &quot;middle&quot;;
+    hud.alignX = &quot;center&quot;;
+    hud.alignY = &quot;middle&quot;;
+    hud.x = 0;
+    hud.y = y;
+    hud.fontScale = scale;
+    hud.alpha = 0;
+    hud.hidewheninmenu = true;
+    hud.foreground = true;
+}
+
+function show_panel( d, owned )
+{
+    h = self.perk_desc_hud;
+
+    h.title SetText( d.title );
+    h.title.color = d.colour;
+    h.bar.color = d.colour;
+    h.text SetText( d.text );
+
+    fade( h.bg, PANEL_ALPHA );
+    fade( h.bar, 1 );
+    fade( h.title, 1 );
+    fade( h.text, 1 );
+
+    if ( owned )
+    {
+        fade( h.owned, 1 );
+    }
+    else
+    {
+        fade( h.owned, 0 );
+    }
+}
+
+function hide_panel()
+{
+    h = self.perk_desc_hud;
+    fade( h.bg, 0 );
+    fade( h.bar, 0 );
+    fade( h.title, 0 );
+    fade( h.text, 0 );
+    fade( h.owned, 0 );
+}
+
+function fade( hud, alpha )
+{
+    hud FadeOverTime( 0.2 );
+    hud.alpha = alpha;
+}</code></pre></div>
+          </details>
+        </article>
+        <article class="script script-card">
+          <div class="sc-head"><span class="sc-icon">🔄</span><div><h3>Quick Restart</h3><span class="sc-file">zm_quick_restart.gsc • 130 lines</span></div></div>
+          <p class="sc-author">by <b>DodoJosh</b></p>
+          <p class="s-desc">Restart the map without the console. Crouch + knife to restart, or press USE on the game over screen. Host only.</p>
+          <ul class="sc-needs">
+            <li>No Radiant setup</li>
+            <li>One ModVar line above zm_usermap::main()</li>
+          </ul>
+          <div class="sc-buttons"><a class="btn btn-small" href="downloads/zm_quick_restart.gsc" download>⬇ Download .gsc</a></div>
+          <details>
+            <summary>View code</summary>
+            <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// =============================================================================
+//  QUICK RESTART - DodoJosh
+//  restart the map without the console:
+//    - crouch + KNIFE = instant restart (any time, host only)
+//    - on the game over screen, press USE to go straight back in (host only)
+//  also lets players type fast_restart in the console on the workshop version.
+//
+//  SETUP
+//    file:   usermaps\&lt;map&gt;\scripts\zm\zm_quick_restart.gsc
+//    zone:   scriptparsetree,scripts/zm/zm_quick_restart.gsc
+//    zm_&lt;map&gt;.gsc:
+//    #using scripts\zm\zm_quick_restart;
+//    ModVar( &quot;fast_restart&quot;, 0 );        &lt;- ABOVE zm_usermap::main();
+//    zm_quick_restart::init();           &lt;- BELOW zm_usermap::main();
+//
+//  BO3 only shows the pause menu &quot;Restart Level&quot; button in offline play, and the
+//  community fix replaces the game&#x27;s whole menu file, so this does it in script instead.
+// =============================================================================
+
+#using scripts\codescripts\struct;
+#using scripts\shared\callbacks_shared;
+#using scripts\shared\laststand_shared;
+#using scripts\shared\util_shared;
+
+#insert scripts\shared\shared.gsh;
+
+#namespace zm_quick_restart;
+
+
+function init()
+{
+    level.qr_restarting = false;
+    callback::on_spawned( &amp;qr_on_spawned );
+    level thread qr_game_over_watch();
+}
+
+// ---- hold USE + KNIFE ----
+function qr_on_spawned()
+{
+    self endon( &quot;disconnect&quot; );
+    if ( IS_TRUE( self.qr_init ) )
+        return;
+    self.qr_init = true;
+
+    if ( !self IsHost() )
+        return;
+
+    self thread qr_hold_watch();
+
+    wait 10;
+    self IPrintLn( &quot;^5Quick restart:^7 crouch + [{+melee}]&quot; );
+}
+
+// crouched + knife = instant restart
+function qr_hold_watch()
+{
+    self endon( &quot;disconnect&quot; );
+    while ( true )
+    {
+        if ( self GetStance() == &quot;crouch&quot; &amp;&amp; self MeleeButtonPressed() )
+        {
+            qr_restart();
+            return;
+        }
+        wait 0.05;
+    }
+}
+
+// ---- game over: press USE to go again ----
+function qr_game_over_watch()
+{
+    level waittill( &quot;end_game&quot; );
+    wait 1;
+
+    e_host = undefined;
+    foreach ( p in GetPlayers() )
+    {
+        if ( p IsHost() )
+            e_host = p;
+        else
+            p IPrintLnBold( &quot;^7The host can press [{+activate}] to restart&quot; );
+    }
+    if ( !isDefined( e_host ) )
+        return;
+
+    msg = e_host qr_text( 120, 1.6, &quot;Press [{+activate}] to restart&quot; );
+
+    // wait for them to let go first, so a USE held from before doesn&#x27;t count
+    while ( isDefined( e_host ) &amp;&amp; e_host UseButtonPressed() )
+        wait 0.05;
+    while ( isDefined( e_host ) )
+    {
+        if ( e_host UseButtonPressed() )
+        {
+            qr_restart();
+            return;
+        }
+        wait 0.05;
+    }
+}
+
+function qr_restart()
+{
+    if ( IS_TRUE( level.qr_restarting ) )
+        return;
+    level.qr_restarting = true;
+
+    // turn the scoreboard OFF first or it stays stuck on screen after the restart
+    // (same as Treyarch&#x27;s own restart in _zm.gsc end_game)
+    LUINotifyEvent( &amp;&quot;force_scoreboard&quot;, 1, 0 );
+    WAIT_SERVER_FRAME;
+
+    map_restart( true );
+}
+
+// ---- hud bits ----
+function qr_text( y, n_scale, str )
+{
+    h = NewClientHudElem( self );
+    h.alignX = &quot;center&quot;;
+    h.alignY = &quot;middle&quot;;
+    h.horzAlign = &quot;center&quot;;
+    h.vertAlign = &quot;middle&quot;;
+    h.y = y;
+    h.fontScale = n_scale;
+    h.foreground = true;
+    h.sort = 20;
+    h SetText( str );
+    return h;
+}</code></pre></div>
+          </details>
+        </article>
+        <article class="script script-card">
+          <div class="sc-head"><span class="sc-icon">🛠️</span><div><h3>Dev Commands</h3><span class="sc-file">zm_dev_commands.gsc • 642 lines</span></div></div>
+          <p class="sc-author">by <b>DodoJosh</b></p>
+          <p class="s-desc">40+ testing commands for any map: god mode, points, round skip, perks, PaP, power-ups, teleport, freeze zombies and more. Type /modvar dev help in game.</p>
+          <ul class="sc-needs">
+            <li>No Radiant setup</li>
+            <li>Turn DEV_ENABLED off before you publish!</li>
+          </ul>
+          <div class="sc-buttons"><a class="btn btn-small" href="downloads/zm_dev_commands.gsc" download>⬇ Download .gsc</a></div>
+          <details>
+            <summary>View code</summary>
+            <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// =============================================================================
+//  ZM DEV COMMANDS  (by DodoJosh)  -  testing commands for any zombies map
+// -----------------------------------------------------------------------------
+//  Type in the console (~):     /modvar dev god
+//                               /modvar dev points:50000
+//                               /modvar dev round:20
+//  or bind keys:                /bind F1 &quot;modvar dev god&quot;
+//  (BO3 retail blocks /set for custom dvars - mods + custom maps use /modvar)
+//  Use : instead of spaces (points:50000), or quotes:  /modvar dev &quot;points 50000&quot;
+//
+//  Commands only work for the HOST, and only while DEV_ENABLED is true.
+//  ** Set DEV_ENABLED to false (or remove the init line) before you publish! **
+//
+//  Type  /modvar dev help  in game for the full list
+//
+//  SETUP
+//    1) copy this file to  usermaps\&lt;map&gt;\scripts\zm\zm_dev_commands.gsc
+//    2) &lt;map&gt;.zone:        scriptparsetree,scripts/zm/zm_dev_commands.gsc
+//    3) &lt;map&gt;.gsc:         #using scripts\zm\zm_dev_commands;
+//                          zm_dev_commands::init();      (in main, after zm_usermap::main())
+// =============================================================================
+
+#using scripts\codescripts\struct;
+#using scripts\shared\array_shared;
+#using scripts\shared\flag_shared;
+#using scripts\shared\laststand_shared;
+#using scripts\shared\util_shared;
+#using scripts\shared\ai\zombie_utility;
+
+#insert scripts\shared\shared.gsh;
+
+#using scripts\zm\_zm_laststand;
+#using scripts\zm\_zm_perks;
+#using scripts\zm\_zm_powerups;
+#using scripts\zm\_zm_score;
+#using scripts\zm\_zm_utility;
+#using scripts\zm\_zm_weapons;
+
+#namespace zm_dev_commands;
+
+// ---- SETTINGS ---------------------------------------------------------------
+#define DEV_ENABLED     true        // false = every command is switched off (do this before publishing!)
+#define DEV_DVAR        &quot;dev&quot;       // the console variable you type commands into
+// -----------------------------------------------------------------------------
+
+function init()
+{
+    if ( !DEV_ENABLED )
+        return;
+    ModVar( DEV_DVAR, &quot;&quot; );          // register it as a modvar so the console can change it
+    level.dev_freeze = false;
+    level.dev_nospawn = false;
+    level.dev_onehit = false;
+    level thread dev_listen();
+    level thread dev_welcome();
+}
+
+function dev_welcome()
+{
+    level flag::wait_till( &quot;initial_blackscreen_passed&quot; );
+    wait 2;
+    e = dev_host();
+    if ( isDefined( e ) )
+        e IPrintLn( &quot;^3DEV COMMANDS ON^7 - type ^5/modvar dev help^7 in the console&quot; );
+}
+
+function dev_host()
+{
+    foreach ( p in GetPlayers() )
+    {
+        if ( p IsHost() )
+            return p;
+    }
+    a = GetPlayers();
+    if ( a.size )
+        return a[ 0 ];
+    return undefined;
+}
+
+// =============================================================================
+//  COMMAND LISTENER
+// =============================================================================
+function dev_listen()
+{
+    while ( true )
+    {
+        str = GetDvarString( DEV_DVAR );
+        if ( isDefined( str ) &amp;&amp; str != &quot;&quot; )
+        {
+            ModVar( DEV_DVAR, &quot;&quot; );          // register it as a modvar so the console can change it
+            e = dev_host();
+            if ( isDefined( e ) )
+                e dev_run( str );
+        }
+        wait 0.1;
+    }
+}
+
+// splits &quot;points 50000&quot; and &quot;points:50000&quot; the same way (binds can&#x27;t easily use spaces)
+function dev_split( str )
+{
+    a_out = [];
+    foreach ( str_word in StrTok( str, &quot; &quot; ) )
+    {
+        foreach ( str_part in StrTok( str_word, &quot;:&quot; ) )
+            a_out[ a_out.size ] = str_part;
+    }
+    return a_out;
+}
+
+function arg_int( a, n, n_default )
+{
+    if ( a.size &gt; n )
+        return Int( a[ n ] );
+    return n_default;
+}
+
+function msg( str )   { self IPrintLn( &quot;^3[DEV]^7 &quot; + str ); }
+
+// self = host player
+function dev_run( str_line )
+{
+    a = dev_split( ToLower( str_line ) );
+    if ( !a.size )
+        return;
+    cmd = a[ 0 ];
+
+    switch ( cmd )
+    {
+        // ---------------------------------------------------------- help
+        case &quot;help&quot;:
+            self thread dev_help();
+            break;
+
+        // ---------------------------------------------------------- player
+        case &quot;god&quot;:
+            self.dev_god = !IS_TRUE( self.dev_god );
+            if ( self.dev_god ) self EnableInvulnerability(); else self DisableInvulnerability();
+            self msg( &quot;God mode &quot; + on_off( self.dev_god ) );
+            self thread dev_god_keep();
+            break;
+        case &quot;ammo&quot;:
+            self.dev_ammo = !IS_TRUE( self.dev_ammo );
+            self msg( &quot;Infinite ammo &quot; + on_off( self.dev_ammo ) );
+            if ( self.dev_ammo ) self thread dev_ammo_loop();
+            break;
+        case &quot;ufo&quot;:
+            self.dev_ufo = !IS_TRUE( self.dev_ufo );
+            self msg( &quot;UFO (hold Jump to fly) &quot; + on_off( self.dev_ufo ) );
+            if ( self.dev_ufo ) self thread dev_ufo_loop();
+            break;
+        case &quot;notarget&quot;:
+            self.ignoreme = !IS_TRUE( self.ignoreme );
+            self msg( &quot;Zombies ignore you &quot; + on_off( self.ignoreme ) );
+            break;
+        case &quot;speed&quot;:
+            n = 1.0;
+            if ( a.size &gt; 1 ) n = Float( a[ 1 ] );
+            self SetMoveSpeedScale( n );
+            self msg( &quot;Move speed x&quot; + n );
+            break;
+        case &quot;heal&quot;:
+            self.health = self.maxhealth;
+            self msg( &quot;Full health&quot; );
+            break;
+        case &quot;down&quot;:
+            if ( IS_TRUE( self.dev_god ) ) { self.dev_god = false; self DisableInvulnerability(); }
+            self DoDamage( self.health + 100, self.origin );
+            break;
+        case &quot;revive&quot;:
+            foreach ( p in GetPlayers() )
+            {
+                if ( p laststand::player_is_in_laststand() )
+                    p zm_laststand::auto_revive( p );
+            }
+            self msg( &quot;Revived everyone&quot; );
+            break;
+        case &quot;points&quot;:
+            n = arg_int( a, 1, 10000 );
+            self zm_score::add_to_player_score( n );
+            self msg( &quot;+&quot; + n + &quot; points&quot; );
+            break;
+        case &quot;maxpoints&quot;:
+            n = 4000000 - self.score;
+            if ( n &gt; 0 ) self zm_score::add_to_player_score( n );
+            break;
+        case &quot;nopoints&quot;:
+            if ( self.score &gt; 0 ) self zm_score::minus_to_player_score( self.score );
+            break;
+        case &quot;perks&quot;:
+            self thread dev_all_perks();
+            self msg( &quot;All perks&quot; );
+            break;
+        case &quot;perk&quot;:
+            if ( a.size &gt; 1 ) self dev_give_perk( a[ 1 ] );
+            break;
+        case &quot;noperks&quot;:
+            self thread dev_lose_perks();
+            break;
+        case &quot;listperks&quot;:
+            self thread dev_list( &quot;perks&quot; );
+            break;
+
+        // ---------------------------------------------------------- weapons
+        case &quot;give&quot;:
+            if ( a.size &gt; 1 )
+            {
+                w = GetWeapon( a[ 1 ] );
+                if ( !isDefined( w ) || w == level.weaponnone ) self msg( &quot;^1No weapon called &quot; + a[ 1 ] );
+                else { self zm_weapons::weapon_give( w ); self msg( &quot;Gave &quot; + a[ 1 ] ); }
+            }
+            break;
+        case &quot;pap&quot;:
+            self dev_pap_current();
+            break;
+        case &quot;unpap&quot;:
+            w = self GetCurrentWeapon();
+            if ( zm_weapons::is_weapon_upgraded( w ) )
+            {
+                w_base = zm_weapons::get_base_weapon( w );
+                self TakeWeapon( w ); self GiveWeapon( w_base ); self GiveStartAmmo( w_base ); self SwitchToWeapon( w_base );
+            }
+            break;
+        case &quot;maxammo&quot;:
+            foreach ( w in self GetWeaponsList( true ) )
+                self GiveMaxAmmo( w );
+            self msg( &quot;All ammo refilled&quot; );
+            break;
+        case &quot;weapon&quot;:
+            w = self GetCurrentWeapon();
+            self msg( &quot;Holding: &quot; + w.name );
+            break;
+        case &quot;listweapons&quot;:
+            self thread dev_list( &quot;weapons&quot; );
+            break;
+
+        // ---------------------------------------------------------- zombies / rounds
+        case &quot;round&quot;:
+            n = arg_int( a, 1, level.round_number + 1 );
+            dev_set_round( n );
+            self msg( &quot;Going to round &quot; + n );
+            break;
+        case &quot;next&quot;:
+            dev_set_round( level.round_number + 1 );
+            break;
+        case &quot;killall&quot;:
+            dev_kill_all();
+            self msg( &quot;Killed every zombie&quot; );
+            break;
+        case &quot;nospawn&quot;:
+            level.dev_nospawn = !IS_TRUE( level.dev_nospawn );
+            if ( level flag::exists( &quot;spawn_zombies&quot; ) )
+            {
+                if ( level.dev_nospawn ) level flag::clear( &quot;spawn_zombies&quot; ); else level flag::set( &quot;spawn_zombies&quot; );
+            }
+            self msg( &quot;Zombie spawning &quot; + on_off( !level.dev_nospawn ) );
+            break;
+        case &quot;freeze&quot;:
+            level.dev_freeze = !IS_TRUE( level.dev_freeze );
+            if ( level.dev_freeze ) level thread dev_freeze_loop();
+            self msg( &quot;Zombies frozen &quot; + on_off( level.dev_freeze ) );
+            break;
+        case &quot;onehit&quot;:
+            level.dev_onehit = !IS_TRUE( level.dev_onehit );
+            if ( level.dev_onehit ) level thread dev_onehit_loop();
+            self msg( &quot;One-hit zombies &quot; + on_off( level.dev_onehit ) );
+            break;
+        case &quot;zspeed&quot;:
+            str_speed = &quot;sprint&quot;;
+            if ( a.size &gt; 1 ) str_speed = a[ 1 ];
+            foreach ( ai in GetAITeamArray( level.zombie_team ) )
+            {
+                if ( isDefined( ai ) &amp;&amp; IsAlive( ai ) &amp;&amp; !IS_TRUE( ai.is_mechz ) &amp;&amp; ai.archetype !== &quot;mechz&quot; )
+                    ai zombie_utility::set_zombie_run_cycle( str_speed );
+            }
+            self msg( &quot;Zombies now &quot; + str_speed );
+            break;
+        case &quot;spawnmore&quot;:
+            n = arg_int( a, 1, 24 );
+            level.zombie_total += n;
+            self msg( &quot;+&quot; + n + &quot; zombies this round&quot; );
+            break;
+        case &quot;zombies&quot;:
+            a_ai = GetAITeamArray( level.zombie_team );
+            n_left = 0;
+            if ( isDefined( level.zombie_total ) ) n_left = level.zombie_total;
+            self msg( &quot;Alive: &quot; + a_ai.size + &quot;   still to spawn: &quot; + n_left + &quot;   round: &quot; + level.round_number );
+            break;
+        case &quot;bring&quot;:
+            v_pos = self dev_crosshair();
+            foreach ( ai in GetAITeamArray( level.zombie_team ) )
+            {
+                if ( isDefined( ai ) &amp;&amp; IsAlive( ai ) )
+                    ai ForceTeleport( v_pos, ai.angles );
+            }
+            break;
+
+        // ---------------------------------------------------------- power-ups
+        case &quot;powerup&quot;:
+            if ( a.size &gt; 1 )
+            {
+                if ( !isDefined( level.zombie_powerups ) || !isDefined( level.zombie_powerups[ a[ 1 ] ] ) ) self msg( &quot;^1No power-up called &quot; + a[ 1 ] + &quot;^7 - try listpowerups&quot; );
+                else zm_powerups::specific_powerup_drop( a[ 1 ], self.origin + AnglesToForward( ( 0, self.angles[ 1 ], 0 ) ) * 70 );
+            }
+            break;
+        case &quot;listpowerups&quot;:
+            self thread dev_list( &quot;powerups&quot; );
+            break;
+
+        // ---------------------------------------------------------- map
+        case &quot;power&quot;:
+            if ( level flag::exists( &quot;power_on&quot; ) ) level flag::set( &quot;power_on&quot; );
+            level notify( &quot;power_on&quot; );
+            self msg( &quot;Power on&quot; );
+            break;
+        case &quot;doors&quot;:
+            foreach ( str_tn in array( &quot;zombie_door&quot;, &quot;zombie_debris&quot;, &quot;zombie_airlock_buy&quot; ) )
+            {
+                foreach ( trig in GetEntArray( str_tn, &quot;targetname&quot; ) )
+                    trig notify( &quot;trigger&quot;, self, true );
+            }
+            self msg( &quot;Opening every door / debris&quot; );
+            break;
+        case &quot;zone&quot;:
+            if ( a.size &gt; 1 ) self dev_goto_zone( a[ 1 ] );
+            break;
+        case &quot;tp&quot;:
+            if ( a.size &gt; 3 ) self SetOrigin( ( Float( a[ 1 ] ), Float( a[ 2 ] ), Float( a[ 3 ] ) ) );
+            else self SetOrigin( self dev_crosshair() + ( 0, 0, 8 ) );
+            break;
+        case &quot;pos&quot;:
+            o = self.origin; ang = self GetPlayerAngles();
+            self msg( &quot;Pos ^3&quot; + Int( o[ 0 ] ) + &quot; &quot; + Int( o[ 1 ] ) + &quot; &quot; + Int( o[ 2 ] ) + &quot;^7   yaw ^3&quot; + Int( ang[ 1 ] ) + &quot;^7   zone ^3&quot; + self dev_zone_name() );
+            break;
+        case &quot;poshud&quot;:
+            self.dev_poshud = !IS_TRUE( self.dev_poshud );
+            if ( self.dev_poshud ) self thread dev_poshud_loop();
+            break;
+        case &quot;save&quot;:
+            self.dev_save_pos = self.origin; self.dev_save_ang = self GetPlayerAngles();
+            self msg( &quot;Position saved&quot; );
+            break;
+        case &quot;load&quot;:
+            if ( isDefined( self.dev_save_pos ) ) { self SetOrigin( self.dev_save_pos ); self SetPlayerAngles( self.dev_save_ang ); }
+            break;
+
+        // ---------------------------------------------------------- map-specific hooks
+        case &quot;dice&quot;:
+            // zm_decagon: roll the dice now, or force one outcome:  dice  /  dice god mode  /  dice cursed dice
+            if ( isDefined( level.dev_dice_roll ) )
+            {
+                str_name = &quot;&quot;;
+                for ( i = 1; i &lt; a.size; i++ ) { if ( i &gt; 1 ) str_name += &quot; &quot;; str_name += a[ i ]; }
+                [[ level.dev_dice_roll ]]( str_name );
+            }
+            else
+                self msg( &quot;^1This map has no dice&quot; );
+            break;
+
+        default:
+            self msg( &quot;^1Unknown command: &quot; + cmd + &quot;^7 - type ^5/modvar dev help&quot; );
+            break;
+    }
+}
+
+function on_off( b )
+{
+    if ( IS_TRUE( b ) )
+        return &quot;^2ON&quot;;
+    return &quot;^1OFF&quot;;
+}
+
+// =============================================================================
+//  HELPERS
+// =============================================================================
+function dev_help()
+{
+    a = array(
+        &quot;^5PLAYER:^7 god  ammo  ufo  notarget  speed &lt;x&gt;  heal  down  revive&quot;,
+        &quot;^5POINTS/PERKS:^7 points &lt;n&gt;  maxpoints  nopoints  perks  perk &lt;name&gt;  noperks  listperks&quot;,
+        &quot;^5WEAPONS:^7 give &lt;name&gt;  pap  unpap  maxammo  weapon  listweapons&quot;,
+        &quot;^5ZOMBIES:^7 round &lt;n&gt;  next  killall  nospawn  freeze  onehit  zspeed &lt;walk/run/sprint&gt;  spawnmore &lt;n&gt;  zombies  bring&quot;,
+        &quot;^5POWER-UPS:^7 powerup &lt;name&gt;  listpowerups&quot;,
+        &quot;^5MAP:^7 power  doors  zone &lt;name/number&gt;  tp [x y z]  pos  poshud  save  load  dice [name]&quot; );
+    foreach ( str in a )
+    {
+        self IPrintLn( str );
+        wait 0.6;
+    }
+}
+
+function dev_list( str_what )
+{
+    a = [];
+    if ( str_what == &quot;perks&quot; &amp;&amp; isDefined( level._custom_perks ) )
+        a = GetArrayKeys( level._custom_perks );
+    else if ( str_what == &quot;powerups&quot; &amp;&amp; isDefined( level.zombie_powerups ) )
+        a = GetArrayKeys( level.zombie_powerups );
+    else if ( str_what == &quot;weapons&quot; &amp;&amp; isDefined( level.zombie_weapons ) )
+    {
+        foreach ( w in GetArrayKeys( level.zombie_weapons ) )
+            a[ a.size ] = w.name;
+    }
+    str = &quot;&quot;;
+    n = 0;
+    foreach ( s in a )
+    {
+        str = str + s + &quot;  &quot;;
+        n++;
+        if ( n &gt;= 6 )
+        {
+            self IPrintLn( str );
+            str = &quot;&quot;; n = 0;
+            wait 0.5;
+        }
+    }
+    if ( str != &quot;&quot; )
+        self IPrintLn( str );
+}
+
+function dev_god_keep()
+{
+    self endon( &quot;disconnect&quot; );
+    self notify( &quot;dev_god_keep&quot; );
+    self endon( &quot;dev_god_keep&quot; );
+    while ( IS_TRUE( self.dev_god ) )
+    {
+        self EnableInvulnerability();
+        wait 0.5;
+    }
+}
+
+function dev_ammo_loop()
+{
+    self endon( &quot;disconnect&quot; );
+    while ( IS_TRUE( self.dev_ammo ) )
+    {
+        w = self GetCurrentWeapon();
+        if ( isDefined( w ) &amp;&amp; w != level.weaponnone &amp;&amp; w.clipsize &gt; 0 )
+        {
+            self SetWeaponAmmoClip( w, w.clipsize );
+            self GiveMaxAmmo( w );
+        }
+        wait 0.1;
+    }
+}
+
+function dev_ufo_loop()
+{
+    self endon( &quot;disconnect&quot; );
+    while ( IS_TRUE( self.dev_ufo ) )
+    {
+        if ( self JumpButtonPressed() )
+            self SetVelocity( AnglesToForward( self GetPlayerAngles() ) * 700 );
+        wait 0.05;
+    }
+}
+
+function dev_all_perks()
+{
+    self endon( &quot;disconnect&quot; );
+    if ( !isDefined( level._custom_perks ) )
+        return;
+    foreach ( str_perk in GetArrayKeys( level._custom_perks ) )
+    {
+        if ( self HasPerk( str_perk ) || !zm_utility::is_player_valid( self ) )
+            continue;
+        self zm_perks::give_perk( str_perk, false );
+        wait 0.15;
+    }
+}
+
+function dev_give_perk( str )
+{
+    if ( !isDefined( level._custom_perks ) )
+        return;
+    foreach ( str_perk in GetArrayKeys( level._custom_perks ) )
+    {
+        if ( str_perk == str || str_perk == &quot;specialty_&quot; + str || IsSubStr( str_perk, str ) )
+        {
+            if ( !self HasPerk( str_perk ) )
+                self zm_perks::give_perk( str_perk, false );
+            self msg( &quot;Gave &quot; + str_perk );
+            return;
+        }
+    }
+    self msg( &quot;^1No perk matching &quot; + str + &quot;^7 - try listperks&quot; );
+}
+
+function dev_lose_perks()
+{
+    self endon( &quot;disconnect&quot; );
+    for ( i = 0; i &lt; 20; i++ )
+    {
+        self zm_perks::lose_random_perk();
+        wait 0.1;
+    }
+}
+
+function dev_pap_current()
+{
+    w = self GetCurrentWeapon();
+    if ( !isDefined( w ) || w == level.weaponnone || zm_weapons::is_weapon_upgraded( w ) || !zm_weapons::can_upgrade_weapon( w ) )
+    {
+        self msg( &quot;^1Can&#x27;t Pack-a-Punch that&quot; );
+        return;
+    }
+    w_up = zm_weapons::get_upgrade_weapon( w );
+    self TakeWeapon( w );
+    self GiveWeapon( w_up, self zm_weapons::get_pack_a_punch_weapon_options( w_up ) );
+    self GiveStartAmmo( w_up );
+    self SwitchToWeapon( w_up );
+}
+
+function dev_kill_all()
+{
+    foreach ( ai in GetAITeamArray( level.zombie_team ) )
+    {
+        if ( isDefined( ai ) &amp;&amp; IsAlive( ai ) )
+            ai Kill();
+    }
+}
+
+function dev_set_round( n )
+{
+    if ( n &lt; 1 )
+        n = 1;
+    level.round_number = n - 1;
+    level.zombie_total = 0;
+    dev_kill_all();
+}
+
+function dev_freeze_loop()
+{
+    while ( IS_TRUE( level.dev_freeze ) )
+    {
+        foreach ( ai in GetAITeamArray( level.zombie_team ) )
+        {
+            if ( isDefined( ai ) &amp;&amp; IsAlive( ai ) &amp;&amp; !isDefined( ai.dev_anchor ) )
+            {
+                ai.dev_anchor = Spawn( &quot;script_origin&quot;, ai.origin );
+                ai LinkTo( ai.dev_anchor );
+            }
+        }
+        wait 0.25;
+    }
+    foreach ( ai in GetAITeamArray( level.zombie_team ) )
+    {
+        if ( isDefined( ai ) &amp;&amp; isDefined( ai.dev_anchor ) )
+        {
+            ai Unlink();
+            ai.dev_anchor Delete();
+            ai.dev_anchor = undefined;
+        }
+    }
+}
+
+function dev_onehit_loop()
+{
+    while ( IS_TRUE( level.dev_onehit ) )
+    {
+        foreach ( ai in GetAITeamArray( level.zombie_team ) )
+        {
+            if ( isDefined( ai ) &amp;&amp; IsAlive( ai ) &amp;&amp; ai.health &gt; 1 &amp;&amp; !IS_TRUE( ai.is_mechz ) &amp;&amp; ai.archetype !== &quot;mechz&quot; )
+                ai.health = 1;
+        }
+        wait 0.25;
+    }
+}
+
+// zone &lt;name&gt; or zone &lt;number&gt;  -&gt;  teleports to that zone&#x27;s first spawn point
+function dev_goto_zone( str )
+{
+    str_zone = str;
+    if ( Int( str ) &gt; 0 || str == &quot;0&quot; )
+        str_zone = &quot;zone_&quot; + str;
+    else if ( str == &quot;start&quot; )
+        str_zone = &quot;start_zone&quot;;
+    a_spots = struct::get_array( str_zone + &quot;_spawners&quot;, &quot;targetname&quot; );
+    if ( !isDefined( a_spots ) || !a_spots.size )
+    {
+        self msg( &quot;^1No zone called &quot; + str_zone );
+        return;
+    }
+    self SetOrigin( a_spots[ 0 ].origin + ( 0, 0, 8 ) );
+    self msg( &quot;Teleported to &quot; + str_zone );
+}
+
+function dev_zone_name()
+{
+    if ( !isDefined( level.zones ) )
+        return &quot;?&quot;;
+    foreach ( str_name in GetArrayKeys( level.zones ) )
+    {
+        if ( self zm_zonemgr_is_in( str_name ) )
+            return str_name;
+    }
+    return &quot;none&quot;;
+}
+
+function zm_zonemgr_is_in( str_name )
+{
+    z = level.zones[ str_name ];
+    if ( !isDefined( z ) || !isDefined( z.volumes ) )
+        return false;
+    foreach ( v in z.volumes )
+    {
+        if ( self IsTouching( v ) )
+            return true;
+    }
+    return false;
+}
+
+function dev_poshud_loop()
+{
+    self endon( &quot;disconnect&quot; );
+    a_h = [];
+    for ( i = 0; i &lt; 4; i++ )
+    {
+        h = NewClientHudElem( self );
+        h.alignX = &quot;right&quot;; h.alignY = &quot;top&quot;; h.horzAlign = &quot;right&quot;; h.vertAlign = &quot;top&quot;;
+        h.x = -12; h.y = 160 + i * 16; h.fontScale = 1.2; h.hidewheninmenu = true; h.color = ( 1, 0.85, 0.3 );
+        a_h[ i ] = h;
+    }
+    a_h[ 0 ] SetText( &quot;POSITION  X / Y / Z&quot; );
+    while ( IS_TRUE( self.dev_poshud ) )
+    {
+        a_h[ 1 ] SetValue( Int( self.origin[ 0 ] ) );
+        a_h[ 2 ] SetValue( Int( self.origin[ 1 ] ) );
+        a_h[ 3 ] SetValue( Int( self.origin[ 2 ] ) );
+        wait 0.2;
+    }
+    foreach ( h in a_h )
+        h Destroy();
+}
+
+function dev_crosshair()
+{
+    v_eye = self GetEye();
+    a_trace = BulletTrace( v_eye, v_eye + AnglesToForward( self GetPlayerAngles() ) * 8000, false, self );
+    return a_trace[ &quot;position&quot; ];
+}</code></pre></div>
+          </details>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============== COMMUNITY ASSETS ============== -->
+    <section class="script-cat">
+      <h2 class="cat-title">🎨 Community Assets</h2>
+      <p class="note cat-note">models, sounds, textures, prefabs, fx and anything else you can drop into a map.</p>
+      <div class="script-grid">
+
+        <!--
+        TO ADD AN ASSET: copy this card, take it out of the comment and fill it in.
+        Link to wherever the creator hosts it (Steam Workshop, GitHub, Google Drive...).
+
+        <article class="script script-card">
+          <div class="sc-head"><span class="sc-icon">🎵</span><div><h3>Asset Name</h3><span class="sc-file">Sound pack • 12 sounds</span></div></div>
+          <p class="sc-author">by <b>CreditName</b></p>
+          <p class="s-desc">What it is and what it's for.</p>
+          <ul class="sc-needs">
+            <li>How to add it to your map</li>
+          </ul>
+          <div class="sc-buttons"><a class="btn btn-small" href="https://LINK" target="_blank" rel="noopener">⬇ Get it</a></div>
+        </article>
+        -->
+
+        <article class="empty-card script-card">
+          <span class="empty-icon">🎨</span>
+          <h3>Nothing here yet</h3>
+          <p class="s-desc">Made a model, sound pack, prefab or texture? Send it in and get it on the site with your name on it.</p>
+          <div class="sc-buttons"><a class="btn btn-small" href="submit.html">Submit an asset</a></div>
+        </article>
+
+      </div>
+    </section>
+
+    <p class="no-results" hidden>nothing matches that search 🤔</p>
+
+    <section class="script-help">
+      <h2>📤 Want your stuff on here?</h2>
+      <p>send it through the submit page or post it in <b>#submit-a-script-or-asset</b> on the Discord.</p>
+      <a class="btn" href="submit.html">Submit your stuff</a>
+    </section>
+
+    <section class="script-help">
+      <h2>⚠️ Something not working?</h2>
+      <p>community stuff is tested, but bugs happen. tell the creator or post it in the <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>. if something here is yours and was posted without your ok, see <a href="terms.html#takedown">takedown requests</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="guides.js"></script>
+  <script src="download-counter.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon - New BO3 Scripts, Guides and Map Making Videos | DodoJosh</title>
+  <meta name="description" content="What's coming next on DodoJosh: more free BO3 zombies scripts, how to make a BO3 zombies map video tutorials, new mod tools guides, maps and Vortex Menu updates.">
+  <meta name="keywords" content="BO3 zombies tutorials, how to make a BO3 zombies map, new BO3 scripts, BO3 map making videos">
+  <link rel="canonical" href="https://dodojoshmc.xyz/coming-soon">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="Coming Soon - New BO3 Scripts, Guides and Videos">
+  <meta property="og:description" content="More free BO3 scripts, how to make a zombies map videos, new guides and maps on the way.">
+  <meta property="og:url" content="https://dodojoshmc.xyz/coming-soon">
+  <meta property="og:image" content="https://dodojoshmc.xyz/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=8">
+  <style>
+    /* ===== COMING SOON (this page only) ===== */
+    .soon-hero { position: relative; overflow: hidden; text-align: center; padding: 90px 5vw 50px; }
+    .soon-hero::before {
+      content: ""; position: absolute; inset: -40%; z-index: -1;
+      background: conic-gradient(from 0deg, transparent, rgba(168,85,247,.25), transparent 30%, rgba(56,189,248,.2), transparent 60%, rgba(236,72,153,.18), transparent);
+      animation: soon-spin 18s linear infinite; filter: blur(60px);
+    }
+    @keyframes soon-spin { to { transform: rotate(360deg); } }
+    .soon-title {
+      font-family: var(--head); font-size: clamp(3rem, 10vw, 6.5rem); letter-spacing: 3px; line-height: 1; margin: 0;
+      background: linear-gradient(90deg, var(--purple), var(--blue), var(--pink), var(--purple)); background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: soon-shift 6s linear infinite; filter: drop-shadow(0 0 22px rgba(168,85,247,.45));
+    }
+    @keyframes soon-shift { to { background-position: 300% 0; } }
+    .soon-kicker { display: inline-block; margin-bottom: 18px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--blue); font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; background: rgba(56,189,248,.06); }
+    .soon-kicker .dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: soon-pulse 1.6s ease-in-out infinite; vertical-align: middle; }
+    @keyframes soon-pulse { 50% { opacity: .25; } }
+    .soon-type { min-height: 1.6em; margin: 22px auto 0; font-size: 1.25rem; color: var(--text); }
+    .soon-type .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 3px; background: var(--blue); vertical-align: text-bottom; animation: soon-pulse 1s steps(1) infinite; }
+
+    .soon-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border: 1px solid; }
+    .tag-progress { color: var(--green); border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.08); }
+    .tag-planned { color: var(--blue); border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.08); }
+    .tag-idea { color: var(--pink); border-color: rgba(236,72,153,.45); background: rgba(236,72,153,.08); }
+
+    .soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .soon-card { position: relative; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: transform .25s, border-color .25s, box-shadow .25s; overflow: hidden; }
+    .soon-card:hover { transform: translateY(-4px); border-color: var(--purple); box-shadow: var(--glow); }
+    .soon-card .icon { font-size: 2rem; }
+    .soon-card h3 { margin: 12px 0 8px; font-size: 1.2rem; }
+    .soon-card p { margin: 0 0 14px; color: var(--muted); }
+    .soon-card ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); }
+    .soon-card li { margin: 4px 0; }
+    .soon-card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(168,85,247,.16), rgba(56,189,248,.08)), var(--card); border-color: rgba(168,85,247,.55); }
+    .bar { height: 8px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; border: 1px solid var(--line); }
+    .bar span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--blue)); box-shadow: 0 0 12px rgba(56,189,248,.6); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+    .bar-label { display: flex; justify-content: space-between; margin-top: 6px; font-size: .78rem; color: var(--muted); }
+
+    .video-mock { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
+    .ep { position: relative; padding: 14px; border-radius: 10px; border: 1px dashed var(--line); background: rgba(7,6,15,.55); }
+    .ep b { display: block; color: var(--blue); font-size: .75rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .ep span { display: block; margin-top: 4px; color: var(--text); }
+    .ep::after { content: "🔒"; position: absolute; top: 10px; right: 12px; font-size: .9rem; opacity: .6; }
+
+    .soon-cta { text-align: center; padding: 40px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); }
+    .soon-cta h2 { margin-top: 0; }
+    .soon-cta .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+    .soon-note { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .soon-hero::before, .soon-title, .soon-kicker .dot, .soon-type .caret { animation: none; }
+      .bar span { transition: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dodojoshmc.xyz/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Coming Soon",
+     "item": "https://dodojoshmc.xyz/coming-soon"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="soon-hero">
+    <span class="soon-kicker"><span class="dot"></span>work in progress</span>
+    <h1 class="soon-title">COMING SOON</h1>
+    <p class="hero-sub">this site is just getting started. here's what i'm working on next for bo3 zombies 🧟</p>
+    <p class="soon-type" aria-live="polite"><span id="typed"></span><span class="caret"></span></p>
+    <div class="soon-legend">
+      <span class="tag tag-progress">● in progress</span>
+      <span class="tag tag-planned">● planned</span>
+      <span class="tag tag-idea">● idea</span>
+    </div>
+  </section>
+
+  <main class="tools-page">
+
+    <section>
+      <div class="soon-grid">
+
+        <article class="soon-card featured reveal">
+          <span class="tag tag-planned">● planned</span>
+          <div class="icon" style="margin-top:14px">🎬</div>
+          <h3>How to make a BO3 zombies map - video series</h3>
+          <p>a full youtube series going from an empty map to a playable custom zombies map, step by step. no skipping the boring bits that actually break your map.</p>
+          <div class="video-mock">
+            <div class="ep"><b>ep 1</b><span>installing mod tools + your first map</span></div>
+            <div class="ep"><b>ep 2</b><span>radiant basics, brushes and the grid</span></div>
+            <div class="ep"><b>ep 3</b><span>zones, spawners and doors</span></div>
+            <div class="ep"><b>ep 4</b><span>perks, the box and wall buys</span></div>
+            <div class="ep"><b>ep 5</b><span>pack-a-punch and power</span></div>
+            <div class="ep"><b>ep 6</b><span>lighting, compiling and publishing</span></div>
+          </div>
+          <div class="bar"><span data-w="15"></span></div>
+          <div class="bar-label"><span>planning the episodes</span><span>15%</span></div>
+        </article>
+
+        <article class="soon-card reveal">
+          <span class="tag tag-progress">● in progress</span>
+          <div class="icon" style="margin-top:14px">📜</div>
+          <h3>More free scripts</h3>
+          <p>more gsc scripts pulled out of my own maps, cleaned up with setup steps at the top.</p>
+          <ul>
+            <li>the dice system from tower of pain</li>
+            <li>buyable traps</li>
+            <li>quick restart</li>
+            <li>ammo boxes</li>
+          </ul>
+          <div class="bar"><span data-w="40"></span></div>
+          <div class="bar-label"><span>cleaning them up</span><span>40%</span></div>
+        </article>
+
+        <article class="soon-card reveal">
+          <span class="tag tag-progress">● in progress</span>
+          <div class="icon" style="margin-top:14px">🔧</div>
+          <h3>More mod tools error fixes</h3>
+          <p>every time i hit a new error making a map, the fix goes on the <a href="bo3-mod-tools-errors.html">errors page</a>. got one i haven't covered? send it in the discord.</p>
+          <div class="bar"><span data-w="60"></span></div>
+          <div class="bar-label"><span>21 fixes so far</span><span>always growing</span></div>
+        </article>
+
+        <article class="soon-card reveal">
+          <span class="tag tag-planned">● planned</span>
+          <div class="icon" style="margin-top:14px">🛠️</div>
+          <h3>Step-by-step written guides</h3>
+          <p>written versions of the video series, so you can copy and paste as you go.</p>
+          <ul>
+            <li>adding custom perks and power-ups</li>
+            <li>making a custom mystery box</li>
+            <li>easter egg and quest steps</li>
+            <li>making your map run smoother</li>
+          </ul>
+          <div class="bar"><span data-w="10"></span></div>
+          <div class="bar-label"><span>writing</span><span>10%</span></div>
+        </article>
+
+        <article class="soon-card reveal">
+          <span class="tag tag-progress">● in progress</span>
+          <div class="icon" style="margin-top:14px">🌀</div>
+          <h3>Vortex Menu updates</h3>
+          <p>more options and fixes for the <a href="vortex-menu.html">mod menu</a>. most new stuff comes from your ideas in the discord.</p>
+          <div class="bar"><span data-w="30"></span></div>
+          <div class="bar-label"><span>next update</span><span>30%</span></div>
+        </article>
+
+        <article class="soon-card reveal">
+          <span class="tag tag-idea">● idea</span>
+          <div class="icon" style="margin-top:14px">🗼</div>
+          <h3>New maps (tower of pain 3?)</h3>
+          <p>more maps are coming. want a part 3 of tower of pain? say so in the discord or the workshop discussions and i'll start it.</p>
+          <div class="bar"><span data-w="5"></span></div>
+          <div class="bar-label"><span>waiting on your votes</span><span>👀</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="soon-cta reveal">
+      <h2>🔔 Don't miss it</h2>
+      <p>new stuff gets posted on discord and youtube first. come say hi and tell me what you want next.</p>
+      <div class="btns">
+        <a class="btn" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Join the Discord</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@DodoJoshLive" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@dodo.mapmaker" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <p class="soon-note">plans can change. everything here is free when it's out.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="cookie-notice.js"></script>
+  <script>
+    // typing line
+    (function () {
+      var lines = ["how to make a bo3 zombies map videos 🎬", "more free gsc scripts 📜", "more mod tools error fixes 🔧", "vortex menu updates 🌀", "new maps... tower of pain 3? 🗼"];
+      var el = document.getElementById("typed");
+      if (!el) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = lines[0]; return; }
+      var i = 0, j = 0, del = false;
+      (function tick() {
+        var t = lines[i];
+        el.textContent = Array.from(t).slice(0, j).join("");
+        var len = Array.from(t).length;
+        if (!del && j < len) { j++; setTimeout(tick, 55); }
+        else if (!del) { del = true; setTimeout(tick, 1600); }
+        else if (j > 0) { j--; setTimeout(tick, 25); }
+        else { del = false; i = (i + 1) % lines.length; setTimeout(tick, 300); }
+      })();
+    })();
+    // fill progress bars when they scroll into view
+    (function () {
+      var bars = document.querySelectorAll(".bar span[data-w]");
+      function fill(b) { b.style.width = b.getAttribute("data-w") + "%"; }
+      if (!("IntersectionObserver" in window)) { bars.forEach(fill); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { fill(e.target); io.unobserve(e.target); } });
+      }, { threshold: 0.4 });
+      bars.forEach(function (b) { io.observe(b); });
+    })();
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>

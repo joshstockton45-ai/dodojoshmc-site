@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BO3 Mod Tools Errors and Fixes (Zombies) - DodoJosh</title>
+  <meta name="description" content="Fixes for common Black Ops 3 mod tools errors: zone manager crashes, shader preprocessor errors, Connection Interrupted, configstring overflow, Radiant and APE problems and Steam Workshop upload errors.">
+  <meta name="keywords" content="BO3 mod tools errors, BO3 link error, BO3 compile error, zone manager crash, configstring overflow, Connection Interrupted BO3, BO3 Radiant error, APE error">
+  <link rel="canonical" href="https://dodojoshmc.xyz/bo3-mod-tools-errors">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="BO3 Mod Tools Errors and Fixes (Zombies) - DodoJosh">
+  <meta property="og:description" content="Fixes for common Black Ops 3 mod tools errors: zone manager crashes, shader preprocessor errors, Connection Interrupted, configstring overflow, Radiant and APE problems and Steam Workshop upload errors.">
+  <meta property="og:url" content="https://dodojoshmc.xyz/bo3-mod-tools-errors">
+  <meta property="og:image" content="https://dodojoshmc.xyz/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dodojoshmc.xyz/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "BO3 Mod Tools Errors",
+     "item": "https://dodojoshmc.xyz/bo3-mod-tools-errors"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "BO3 Mod Tools Errors and Fixes",
+   "url": "https://dodojoshmc.xyz/bo3-mod-tools-errors",
+   "author": {
+    "@id": "https://dodojoshmc.xyz/#dodojosh"
+   },
+   "publisher": {
+    "@id": "https://dodojoshmc.xyz/#dodojosh"
+   },
+   "inLanguage": "en",
+   "about": "Black Ops 3 mod tools errors"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html" class="active">Fix Errors<small>common link + compile errors</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>BO3 Mod Tools Errors and Fixes</h1>
+    <p class="hero-sub">black ops 3 mod tools errors i hit making my zombies maps, and how i fixed them. search your error below. 🛠️</p>
+    <input id="search" class="search" type="search" placeholder="🔍 paste part of your error... (e.g. field object, shader, overflow)" aria-label="Search this page">
+  </section>
+
+  <main class="tools-page">
+
+
+    <section class="how-install">
+      <h2>🔎 First: find the real error</h2>
+      <ol>
+        <li>Add <code>+set developer 2 +set logfile 2</code> to your launch options so the game writes a log.</li>
+        <li>After the crash or problem, open <code>console_mp.log</code> in your Black Ops III folder.</li>
+        <li>Search the log for <b>script error</b> and read the first one. The <b>file name</b> and <b>call stack</b> under it tell you which script broke.</li>
+        <li>Errors that repeat hundreds of times cause lag and "Connection Interrupted", even if each one looks small.</li>
+      </ol>
+    </section>
+
+    <!-- ================= LOADING / LINKING ================= -->
+    <section class="script-cat" id="loading">
+      <h2 class="cat-title">⚙️ Compiling, Linking &amp; Loading</h2>
+
+      <details class="script">
+        <summary><span class="s-title">undefined is not a field object (in _zm_zonemgr) — crash when the map loads</span><span class="s-desc">The map crashes or errors as soon as you click Run Map.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> one of your <code>add_adjacent_zone</code> lines uses a zone name that has <b>no info_volume</b> in Radiant. It's usually a typo, or a zone you haven't built yet.</p>
+          <p><b>Fix:</b> every zone name must have an <code>info_volume</code> with that targetname. Comment out lines for zones that don't exist yet:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// zone_25 has no info_volume yet - un-comment AFTER building it, saving and compiling
+// zm_zonemgr::add_adjacent_zone( "zone_24", "zone_25", "enter_zone_25" );</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Shader preprocessor error: failed to open source file 'techsetdef_prepass.hlsl'</span><span class="s-desc">Link fails with "One or more shaders failed to compile". Often also: techsetdef doesn't support material type ''.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> you added a <b>world material</b> (one used on brushes) to your <code>.zone</code> file. Materials in the zone file are built without the <code>wc/</code> world prefix, and mod tools has no pre-built shaders for that.</p>
+          <p><b>Fix:</b> remove the material line from the zone file. Materials on brushes are added automatically when the map compiles. Only put a material in the zone file if a <b>script</b> uses it, like a HUD icon.</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// DELETE lines like this from your .zone file if the material is only on brushes:
+material,mtl_my_glowing_floor</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">I changed my script but nothing changed in game</span><span class="s-desc">Edits don't show up, or a new script doesn't run at all.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> scripts only update when you <b>Link</b>, and a new script file is only included if it's in the zone file.</p>
+          <p><b>Fix:</b> check all three, then Link again:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// 1. zone file
+scriptparsetree,scripts/zm/my_script.gsc
+
+// 2. top of your main GSC
+#using scripts\zm\my_script;
+
+// 3. inside main(), after zm_usermap::main();
+my_script::init();</code></pre></div>
+          <p class="s-note">⚠️ If you edit a file while it's open in another editor, that editor can save its old copy over your change. Close and reopen the file after editing elsewhere.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Could not find weapon / Could not find navvolume / Could not find fx</span><span class="s-desc">Lots of "Could not find" lines in the log.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> these are usually <b>warnings, not crashes</b>. Weapon packs list weapons your zone doesn't include, and <code>navvolume</code> is only needed for flying enemies.</p>
+          <p><b>Fix:</b> you can normally ignore them. Only worry if a weapon you actually use is missing; then add its weapon line to the zone file.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= IN-GAME SCRIPT ERRORS ================= -->
+    <section class="script-cat" id="ingame">
+      <h2 class="cat-title">💥 In-Game Script Errors</h2>
+
+      <details class="script">
+        <summary><span class="s-title">Connection Interrupted when picking up a power-up</span><span class="s-desc">Log shows an error in _globallogic_score / stats (e.g. "pair undefined").</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> custom power-ups have no entries in the stats tables, so recording the pickup errors every time.</p>
+          <p><b>Fix:</b> turn off stat recording in your main GSC, after <code>zm_usermap::main();</code>:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>level.zm_disable_recording_stats = true;</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">undefined is not an array (in _zm_magicbox / _zm_weapons)</span><span class="s-desc">Errors at game start or every time the Mystery Box is used.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> <code>level.limited_weapons</code> only gets created when a weapon is marked as limited. If none are, the box reads an array that doesn't exist.</p>
+          <p><b>Fix:</b> in your main GSC, after <code>zm_usermap::main();</code>:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>if ( !isdefined( level.limited_weapons ) )
+    level.limited_weapons = [];</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Function is only valid on players (e.g. SetMoveSpeedScale)</span><span class="s-desc">Common in custom power-ups that slow zombies down.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> some functions only work on players, but the script calls them on zombies.</p>
+          <p><b>Fix:</b> only call player functions on players:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>if ( IsPlayer( ent ) )
+    ent SetMoveSpeedScale( 0.5 );</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Configstring overflow / text stops showing</span><span class="s-desc">HUD text or hint strings break after a while, or the game drops.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> every <b>different</b> string passed to <code>SetText</code> or <code>SetHintString</code> uses up a permanent slot. Text with a changing number in it (points, timers) fills them up fast.</p>
+          <p><b>Fix:</b> keep the text fixed and show numbers with <code>SetValue</code>:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// BAD - a new string every time the number changes
+hud SetText( "Paid: " + level.paid );
+
+// GOOD - one fixed label + a number element
+label SetText( "Paid:" );     // set once
+value SetValue( level.paid ); // update as often as you like</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Lag spikes / stutter, then you die</span><span class="s-desc">The game freezes for a moment after buying perks or using the box.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> a script is throwing errors over and over. Each error causes a hitch. Client scripts (<code>.csc</code>) do this too, for example a perk's waypoint script hitting a deleted object.</p>
+          <p><b>Fix:</b> find the file in <code>console_mp.log</code> and add <code>isdefined</code> checks before using anything that might have been deleted:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>foreach ( thing in level.my_list )
+{
+    if ( !isdefined( thing ) )
+        continue;   // skip anything that was deleted
+    thing DoStuff();
+}</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Errors about dogs / "must be an array" with no dog spawns</span><span class="s-desc">Dog rounds start on a map that has no dog spawn points.</span></summary>
+        <div class="err-body">
+          <p><b>Fix:</b> turn dog rounds off, above <code>zm_usermap::main();</code>:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>level.dog_rounds_allowed = false;</code></pre></div>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Script stops after an entity is deleted</span><span class="s-desc">A trigger or model script just stops part-way, or errors after Delete().</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> code running on an entity can't keep using it after it's deleted.</p>
+          <p><b>Fix:</b> do everything else first, and make <code>Delete()</code> the last line. Or run the rest on <code>level</code>:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>level thread finish_the_job();  // runs on level, keeps going
+self Delete();                   // last line on the deleted entity</code></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= RADIANT & APE ================= -->
+    <section class="script-cat" id="radiant">
+      <h2 class="cat-title">🎨 Radiant &amp; APE</h2>
+
+      <details class="script">
+        <summary><span class="s-title">My material doesn't show in Radiant's texture browser</span><span class="s-desc">You made it in APE but can't find it.</span></summary>
+        <div class="err-body">
+          <p><b>Fix:</b> in APE set the material's <b>Usage</b> to something other than <code>&lt;not in editor&gt;</code> (e.g. floor or wall), save, then restart Radiant.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Glowing (emissive) material doesn't glow, or flashes</span><span class="s-desc">Looks flat in daylight, or strobes when it scrolls.</span></summary>
+        <div class="err-body">
+          <ul>
+            <li><b>Not glowing in a bright map:</b> raise the <b>HDR Scale</b> (try 60 to 200). Bright daylight exposure hides weak glows.</li>
+            <li><b>Flashing:</b> check the <b>Flicker</b> settings (Range 1, 1), set the emissive <b>Filter Mode</b> to <code>mip linear</code> (not mip nearest), and don't make the tiles tiny.</li>
+            <li><b>Completely black:</b> a lookup map the material type needs is empty. Fill in every texture slot the type uses.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Material 'xyz' is missing (when compiling)</span><span class="s-desc">Some brushes show as missing texture.</span></summary>
+        <div class="err-body">
+          <p><b>Fix:</b> the material isn't installed. Select those brushes in Radiant and give them a texture you have.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= STEAM WORKSHOP ================= -->
+    <section class="script-cat" id="workshop">
+      <h2 class="cat-title">☁️ Steam Workshop</h2>
+
+      <details class="script">
+        <summary><span class="s-title">"Awaiting analysis by our automated content check" — can't make it public (error 15)</span><span class="s-desc">Visibility and description edits are blocked with Access Denied.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> Steam scans new items. Items with <b>links</b> (especially Discord invites) get a longer check, which can take hours or days.</p>
+          <p><b>Fix:</b> wait, and don't keep editing it. Next time, publish <b>without links</b>, make it public, then add links afterwards.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">{LINK REMOVED} in my description</span><span class="s-desc">Steam strips a link.</span></summary>
+        <div class="err-body">
+          <p><b>Fix:</b> short links like <code>discord.gg</code> are often removed. Use <code>discord.com/invite/CODE</code>, or write the invite code as plain text.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">File upload failed: 29</span><span class="s-desc">Uploading a preview image fails.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> 29 means "duplicate". An image with that file name is already on the item.</p>
+          <p><b>Fix:</b> refresh the page. It's probably already uploaded. To replace it, delete the old one or rename the new file.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Black bars on my Workshop thumbnail</span><span class="s-desc">The thumbnail looks letterboxed in the Workshop list.</span></summary>
+        <div class="err-body">
+          <p><b>Fix:</b> Workshop thumbnails are shown <b>square</b>. Use a <b>600×600</b> image under 1 MB. Extra screenshots on the item page can be 1920×1080.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">My Steam description keeps changing back</span><span class="s-desc">You fix the description on Steam, then it reverts.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> every time you publish from mod tools, it uploads the description saved in the Publish window again.</p>
+          <p><b>Fix:</b> update the <b>Description</b> in mod tools' Publish window too, so both match.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">Steam Workshop item. Error code: (blank)</span><span class="s-desc">Publishing fails with no error number.</span></summary>
+        <div class="err-body">
+          <p><b>Fix:</b> close Black Ops III completely (it locks the map files), make sure Steam is online, then publish again. If it still fails, wait a few minutes. Steam limits how often you can update.</p>
+        </div>
+      </details>
+
+      <details class="script">
+        <summary><span class="s-title">My loading screen / preview image doesn't show</span><span class="s-desc">You set loadingimage.png and previewimage.png but don't see them.</span></summary>
+        <div class="err-body">
+          <p><b>Why:</b> <b>Run Map</b> from the launcher skips the menus that show them.</p>
+          <p><b>Fix:</b> start BO3 normally and pick the map from <b>Zombies → Custom Maps</b>. Images go in <code>usermaps\YOUR_MAP\zone\</code> (loading 1920×1080, preview 600×340).</p>
+        </div>
+      </details>
+    </section>
+
+    <p class="no-results" hidden>No errors match that search. Ask in <b>modding-help</b> on the Discord!</p>
+
+    <section class="script-help">
+      <h2>🛠️ Error not here?</h2>
+      <p>Post it in <b>modding-help</b> on the Discord with the lines from <code>console_mp.log</code>.</p>
+      <a class="btn" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Join the Discord</a>
+    </section>
+  
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="guides.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>

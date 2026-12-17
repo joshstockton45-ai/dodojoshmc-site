@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BO3 GSC Tools for Sublime Text - Free BO3 Modding Plugin | DodoJosh</title>
+  <meta name="description" content="Free Sublime Text package for Black Ops 3 modding: GSC syntax highlighting, hover docs, autocomplete, snippets and a problem checker that catches mistakes before you link.">
+  <meta name="keywords" content="BO3 GSC, GSC syntax highlighting, Sublime Text GSC, BO3 scripting, Black Ops 3 GSC editor, BO3 mod tools, GSC autocomplete">
+  <link rel="canonical" href="https://dodojoshmc.xyz/bo3-gsc-tools">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="BO3 GSC Tools for Sublime Text">
+  <meta property="og:description" content="Syntax highlighting, hover docs, autocomplete and a problem checker for BO3 GSC scripting. Free.">
+  <meta property="og:url" content="https://dodojoshmc.xyz/bo3-gsc-tools">
+  <meta property="og:image" content="https://dodojoshmc.xyz/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dodojoshmc.xyz/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "BO3 GSC Tools",
+     "item": "https://dodojoshmc.xyz/bo3-gsc-tools"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "BO3 GSC Tools for Sublime Text",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows, macOS, Linux",
+   "url": "https://dodojoshmc.xyz/bo3-gsc-tools",
+   "downloadUrl": "https://dodojoshmc.xyz/downloads/bo3_gsc_tools.zip",
+   "description": "Free Sublime Text package for Black Ops 3 GSC scripting: syntax highlighting, hover docs, autocomplete, snippets and a problem checker.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "author": {
+    "@id": "https://dodojoshmc.xyz/#dodojosh"
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html" class="active">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>BO3 GSC Tools</h1>
+    <p class="hero-sub">a free sublime text package for bo3 modding. colours, hover docs, autocomplete and a problem checker that catches your mistakes before you link 🛠️</p>
+    <div class="sc-buttons tool-download">
+      <a class="btn" href="downloads/bo3_gsc_tools.zip" download>⬇ Download BO3 GSC Tools (.zip)</a>
+    </div>
+    <p class="note">for <a href="https://www.sublimetext.com/" target="_blank" rel="noopener">Sublime Text 4</a> • works with .gsc, .csc, .gsh, .zone and alias / weapon .csv files</p>
+  </section>
+
+  <main class="tools-page">
+
+    <section>
+      <h2 class="cat-title">✨ What it does</h2>
+      <div class="script-grid">
+        <article class="script-card">
+          <div class="sc-head"><span class="sc-icon">🎨</span><div><h3>GSC syntax</h3></div></div>
+          <p class="s-desc">Proper colours for .gsc, .csc and .gsh, with all 2,264 engine functions. Ctrl+R lists every function in the file, F12 jumps to one.</p>
+        </article>
+        <article class="script-card">
+          <div class="sc-head"><span class="sc-icon">💬</span><div><h3>Hover docs</h3></div></div>
+          <p class="s-desc">Hover anything to see what it does: keywords, BO3 functions, Zombies functions, your own functions, even <code>"trigger"</code> or <code>wait 0.5</code>. Great if you're still learning.</p>
+        </article>
+        <article class="script-card">
+          <div class="sc-head"><span class="sc-icon">⚡</span><div><h3>Autocomplete + snippets</h3></div></div>
+          <p class="s-desc">Type <code>gsctrigger</code>, <code>points buy</code> or <code>give perk</code> and press Tab. Type <code>zm_score::</code> and get the real functions with their arguments.</p>
+        </article>
+        <article class="script-card">
+          <div class="sc-head"><span class="sc-icon">🚨</span><div><h3>Problem checker</h3></div></div>
+          <p class="s-desc">Red and orange squiggles as you type: a missing <code>;</code>, brackets that don't match, <code>=</code> in an if, loops with no wait, a missing <code>#using</code>, scripts missing from your zone file.</p>
+        </article>
+        <article class="script-card">
+          <div class="sc-head"><span class="sc-icon">📊</span><div><h3>CSV helper</h3></div></div>
+          <p class="s-desc">Sound alias and weapon table CSVs show which column you're in. Explain Row tells you how loud a sound is and how far away you can hear it.</p>
+        </article>
+        <article class="script-card">
+          <div class="sc-head"><span class="sc-icon">🗂️</span><div><h3>Zone files</h3></div></div>
+          <p class="s-desc">Colours and completions for .zone files, and one click adds the scriptparsetree lines your script needs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-install">
+      <h2>📥 How to install</h2>
+      <ol>
+        <li>Download the zip above and unzip it</li>
+        <li>In Sublime Text, open <b>Preferences &gt; Browse Packages...</b></li>
+        <li>Copy the whole <b>BO3 GSC Tools</b> folder into that folder</li>
+        <li>Restart Sublime and open any .gsc. The bottom-right corner should say <b>GSC (Black Ops III)</b></li>
+      </ol>
+      <p class="note">If you had the old <code>GSC</code> folder installed, delete it first or you'll get everything twice. Full instructions are in the README.md inside the zip.</p>
+    </section>
+
+    <section class="script-help">
+      <h2>⌨️ Handy keys</h2>
+      <p><b>F12</b> go to function • <b>Ctrl+R</b> list functions • <b>F8 / Shift+F8</b> next / previous problem • <b>Ctrl+/</b> comment a line</p>
+      <p>Everything else is under <b>Tools &gt; BO3 GSC Tools</b>.</p>
+    </section>
+
+    <section class="script-help">
+      <h2>🐞 Found a bug?</h2>
+      <p>tell me in the <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>. if you get a red error, open <b>View &gt; Show Console</b> in Sublime and copy what it says.</p>
+      <p class="note">Based on Treyarch's original gsc_sublime package.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="download-counter.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>

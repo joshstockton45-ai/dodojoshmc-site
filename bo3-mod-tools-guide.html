@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BO3 Mod Tools Guide for Beginners (Custom Zombies) - DodoJosh</title>
+  <meta name="description" content="A simple Black Ops 3 mod tools guide: how to get BO3 mod tools, make your first custom zombies map, use Radiant, compile, light, link, add scripts, make a BO3 mod and publish to the Steam Workshop.">
+  <meta name="keywords" content="BO3 mod tools guide, how to make a BO3 zombies map, BO3 Radiant tutorial, BO3 mod tools for beginners, Black Ops 3 mod tools, BO3 Steam Workshop upload">
+  <link rel="canonical" href="https://dodojoshmc.xyz/bo3-mod-tools-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="BO3 Mod Tools Guide for Beginners">
+  <meta property="og:description" content="How to get BO3 mod tools, make your first custom zombies map, add scripts, make a mod and publish it.">
+  <meta property="og:url" content="https://dodojoshmc.xyz/bo3-mod-tools-guide">
+  <meta property="og:image" content="https://dodojoshmc.xyz/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dodojoshmc.xyz/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "BO3 Mod Tools Guide",
+     "item": "https://dodojoshmc.xyz/bo3-mod-tools-guide"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "BO3 Mod Tools Guide for Beginners",
+   "url": "https://dodojoshmc.xyz/bo3-mod-tools-guide",
+   "author": {
+    "@id": "https://dodojoshmc.xyz/#dodojosh"
+   },
+   "publisher": {
+    "@id": "https://dodojoshmc.xyz/#dodojosh"
+   },
+   "inLanguage": "en",
+   "about": "Black Ops 3 mod tools"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html" class="active">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>BO3 Mod Tools Guide</h1>
+    <p class="hero-sub">how to start making black ops 3 custom zombies maps and mods, from someone who learned it the hard way 🧟</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#get">Get the mod tools</a>
+      <a href="#folders">The folders</a>
+      <a href="#first-map">Your first map</a>
+      <a href="#build">Compile, light, link</a>
+      <a href="#scripts">Adding scripts</a>
+      <a href="#mods">Making a mod</a>
+      <a href="#publish">Publishing</a>
+      <a href="#tips">Tips</a>
+    </nav>
+  </section>
+
+  <main class="tools-page">
+
+    <section class="guide-box">
+      <h2>⚡ The short version</h2>
+      <ul>
+        <li><b>BO3 Mod Tools</b> are free on Steam if you own Black Ops III on PC.</li>
+        <li>You build the map in <b>Radiant</b>, then turn it into a playable map with the <b>Launcher</b> (compile, light, link).</li>
+        <li><b>Scripts</b> (.gsc) add the gameplay: perks, power-ups, traps, Easter eggs.</li>
+        <li>A <b>map</b> is a level you play. A <b>mod</b> changes things on any map (like my <a href="vortex-menu.html">Vortex Menu</a>).</li>
+        <li>When it's ready, you <b>publish</b> it to the Steam Workshop straight from the Launcher.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="get">1. Get BO3 Mod Tools</h2>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Install it from Steam</h3>
+          <p>In your Steam <b>Library</b>, switch the filter to include <b>Tools</b> and search for <b>Call of Duty: Black Ops III - Mod Tools</b>. It's free if you own Black Ops III on PC. Install it to the <b>same drive</b> as the game.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>Open the Launcher</h3>
+          <p>Press <b>Play</b> on the Mod Tools in Steam. This opens the <b>Launcher</b>, the main window you'll use for everything: making new maps, opening Radiant, building and publishing.</p>
+          <p>Leave plenty of free space. The tools are big, and every map you build adds more.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="folders">2. The folders you'll use</h2>
+      <p class="note">All of these are inside your Black Ops III folder:</p>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>Call of Duty Black Ops III\
+  map_source\zm\zm_yourmap.map                 &lt;- the map you build in Radiant
+  usermaps\zm_yourmap\
+      scripts\zm\zm_yourmap.gsc                &lt;- your main server script
+      scripts\zm\zm_yourmap.csc                &lt;- your main client script
+      zone_source\zm_yourmap.zone              &lt;- the list of everything to pack in
+      zone\                                    &lt;- loading + preview images, built files
+  mods\your_mod\                               &lt;- mods live here instead of usermaps</code></pre></div>
+      <p class="note">The <b>.zone</b> file matters a lot. If a script, model, sound or weapon isn't listed there (or pulled in by something that is), it won't be in your map.</p>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="first-map">3. Make your first zombies map</h2>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Create the map</h3>
+          <p>In the Launcher press <b>New</b>, pick the <b>zombies (ZM)</b> template, and give it a name that starts with <code>zm_</code> and is all lowercase, like <code>zm_my_tower</code>. The Launcher makes all the folders above for you.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>Open it in Radiant</h3>
+          <p>Select your map in the Launcher and open it in <b>Radiant</b>. The template already has a small playable area with a spawn, zombie spawners and a zone, so you can build and test straight away.</p>
+          <p>Build out from there with brushes and models. The important zombies pieces are:</p>
+          <ul>
+            <li><b>info_volume</b> zones, so zombies know which areas are active</li>
+            <li><b>zombie spawners</b> and <b>riser</b> spots in each zone</li>
+            <li><b>doors and debris</b> with a cost and a zone flag</li>
+            <li><b>perk machines, wall buys, the Mystery Box</b> and <b>Pack-a-Punch</b> prefabs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">3</span>
+        <div>
+          <h3>Connect your zones</h3>
+          <p>Every new area needs a zone. In your main <code>.gsc</code>, link zones together so zombies spawn as players open doors:</p>
+          <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// zone_1 is the start room, zone_2 opens with the door flag "enter_zone_2"
+zm_zonemgr::add_adjacent_zone( "zone_1", "zone_2", "enter_zone_2" );</code></pre></div>
+          <p>Each zone name needs an <b>info_volume</b> with that targetname in Radiant, or the map crashes on load. That's the most common beginner error: <a href="bo3-mod-tools-errors.html">see the fix</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="build">4. Compile, light and link</h2>
+      <p class="note">In the Launcher, select your map and tick the steps you need, then press <b>Build</b>:</p>
+      <div class="guide-step">
+        <span class="num">C</span>
+        <div>
+          <h3>Compile</h3>
+          <p>Turns your Radiant map into level geometry. Needed after <b>any change in Radiant</b>.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">L</span>
+        <div>
+          <h3>Light</h3>
+          <p>Bakes the lighting. Slow, so skip it while testing small script changes, but do it before you release.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">🔗</span>
+        <div>
+          <h3>Link</h3>
+          <p>Packs your scripts, zone file, sounds and assets into the map. Needed after <b>any script or zone change</b>. Script errors show up here.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">▶</span>
+        <div>
+          <h3>Run</h3>
+          <p>Starts the game on your map so you can test it. To see your loading screen and preview image, start BO3 normally and pick the map from <b>Custom Maps</b> instead.</p>
+        </div>
+      </div>
+      <p class="note">💡 <b>Rule of thumb:</b> changed Radiant? Compile + Link. Changed a script? Link only. Releasing? Compile + Light + Link.</p>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="scripts">5. Adding scripts</h2>
+      <p class="note">Every custom script needs <b>three</b> things, or it won't run:</p>
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>// 1. put the file here:  usermaps\zm_yourmap\scripts\zm\my_script.gsc
+
+// 2. zone file (zone_source\zm_yourmap.zone)
+scriptparsetree,scripts/zm/my_script.gsc
+
+// 3. top of your main zm_yourmap.gsc
+#using scripts\zm\my_script;
+
+//    and inside main(), after zm_usermap::main();
+my_script::init();</code></pre></div>
+      <p class="note">Then <b>Link</b>. Want some ready-made ones? Grab my <a href="bo3-scripts.html">free BO3 zombies scripts</a>: ammo crates, power-up stations, bank doors and more, each with the Radiant setup written at the top.</p>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="mods">6. Making a BO3 mod</h2>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Map or mod?</h3>
+          <p>A <b>map</b> is one level. A <b>mod</b> loads on top of <b>any</b> map, including the Treyarch ones, so it's for things like mod menus, new HUDs, difficulty changes or extra weapons everywhere.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>Create it</h3>
+          <p>In the Launcher press <b>New</b> and choose the <b>mod</b> template instead of a map. It goes in the <code>mods\</code> folder and has its own zone file and scripts, just like a map.</p>
+          <p>Players load it from the <b>Mods</b> menu in BO3, then play any map. That's how <a href="vortex-menu.html">Vortex Menu</a> works.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="publish">7. Publish to the Steam Workshop</h2>
+      <div class="guide-step">
+        <span class="num">1</span>
+        <div>
+          <h3>Get your pictures ready</h3>
+          <ul>
+            <li><b>Workshop thumbnail:</b> square, <b>600×600</b>, under 1 MB</li>
+            <li><b>Loading screen:</b> 1920×1080, in <code>usermaps\zm_yourmap\zone\</code></li>
+            <li><b>Map select preview:</b> 600×340, in the same folder</li>
+          </ul>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">2</span>
+        <div>
+          <h3>Publish from the Launcher</h3>
+          <p><b>Close BO3 first</b> (it locks your map files), then use the Launcher's publish option. Fill in the title, description, tags and thumbnail, and upload.</p>
+          <p>Every time you publish, the Launcher uploads the description saved there again. So if you edit your description on Steam, update it in the Launcher too, or it'll change back.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="num">3</span>
+        <div>
+          <h3>Wait for Steam's check</h3>
+          <p>New items get an automatic content check. Items with links in them can take longer. Publish without links first, make it public, then add your links.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cat-title" id="tips">8. Tips that would've saved me hours</h2>
+      <div class="guide-box">
+        <ul>
+          <li><b>Turn on the log.</b> Add <code>+set developer 2 +set logfile 2</code> to BO3's launch options. Then <code>console_mp.log</code> tells you exactly which script broke.</li>
+          <li><b>Back up your .map file</b> before big changes, and never edit it while Radiant has it open.</li>
+          <li><b>Don't put world materials in your zone file.</b> Brushes add their own materials. Adding them causes shader errors.</li>
+          <li><b>Use <code>SetValue</code> for numbers on the HUD</b>, not <code>SetText</code>. Changing text fills up BO3's limited string slots and breaks it.</li>
+          <li><b>Test in co-op</b> before you release. Lots of bugs only show with 2+ players.</li>
+          <li><b>Credit other creators</b> whose perks, weapons or scripts you use, on your Workshop page.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="script-help">
+      <h2>🛠️ Stuck on an error?</h2>
+      <p>Check the <a href="bo3-mod-tools-errors.html">BO3 mod tools errors page</a> first. Still stuck? Ask in <b>modding-help</b> on the Discord and post the lines from <code>console_mp.log</code>.</p>
+      <a class="btn" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Join the Discord</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="guides.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>
