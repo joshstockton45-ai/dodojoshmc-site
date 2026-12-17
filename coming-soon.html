@@ -14,13 +14,13 @@
   <meta property="og:url" content="https://dodojoshmc.wiki/coming-soon">
   <meta property="og:image" content="https://dodojoshmc.wiki/images/neon_ascent_sea.jpg">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=12">
   <style>
     /* ===== COMING SOON (this page only) ===== */
     .soon-hero { position: relative; overflow: hidden; text-align: center; padding: 90px 5vw 50px; }
     .soon-hero::before {
       content: ""; position: absolute; inset: -40%; z-index: -1;
-      background: conic-gradient(from 0deg, transparent, rgba(168,85,247,.25), transparent 30%, rgba(56,189,248,.2), transparent 60%, rgba(236,72,153,.18), transparent);
+      background: conic-gradient(from 0deg, transparent, rgba(59, 130, 246,.25), transparent 30%, rgba(96, 165, 250,.2), transparent 60%, rgba(147, 197, 253,.18), transparent);
       animation: soon-spin 18s linear infinite; filter: blur(60px);
     }
     @keyframes soon-spin { to { transform: rotate(360deg); } }
@@ -28,10 +28,10 @@
       font-family: var(--head); font-size: clamp(3rem, 10vw, 6.5rem); letter-spacing: 3px; line-height: 1; margin: 0;
       background: linear-gradient(90deg, var(--purple), var(--blue), var(--pink), var(--purple)); background-size: 300% 100%;
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: soon-shift 6s linear infinite; filter: drop-shadow(0 0 22px rgba(168,85,247,.45));
+      animation: soon-shift 6s linear infinite; filter: drop-shadow(0 0 22px rgba(59, 130, 246,.45));
     }
     @keyframes soon-shift { to { background-position: 300% 0; } }
-    .soon-kicker { display: inline-block; margin-bottom: 18px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--blue); font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; background: rgba(56,189,248,.06); }
+    .soon-kicker { display: inline-block; margin-bottom: 18px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--blue); font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; background: rgba(96, 165, 250,.06); }
     .soon-kicker .dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: soon-pulse 1.6s ease-in-out infinite; vertical-align: middle; }
     @keyframes soon-pulse { 50% { opacity: .25; } }
     .soon-type { min-height: 1.6em; margin: 22px auto 0; font-size: 1.25rem; color: var(--text); }
@@ -40,8 +40,8 @@
     .soon-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; }
     .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border: 1px solid; }
     .tag-progress { color: var(--green); border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.08); }
-    .tag-planned { color: var(--blue); border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.08); }
-    .tag-idea { color: var(--pink); border-color: rgba(236,72,153,.45); background: rgba(236,72,153,.08); }
+    .tag-planned { color: var(--blue); border-color: rgba(96, 165, 250,.45); background: rgba(96, 165, 250,.08); }
+    .tag-idea { color: var(--pink); border-color: rgba(147, 197, 253,.45); background: rgba(147, 197, 253,.08); }
 
     .soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
     .soon-card { position: relative; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: transform .25s, border-color .25s, box-shadow .25s; overflow: hidden; }
@@ -51,13 +51,13 @@
     .soon-card p { margin: 0 0 14px; color: var(--muted); }
     .soon-card ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); }
     .soon-card li { margin: 4px 0; }
-    .soon-card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(168,85,247,.16), rgba(56,189,248,.08)), var(--card); border-color: rgba(168,85,247,.55); }
+    .soon-card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(59, 130, 246,.16), rgba(96, 165, 250,.08)), var(--card); border-color: rgba(59, 130, 246,.55); }
     .bar { height: 8px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; border: 1px solid var(--line); }
-    .bar span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--blue)); box-shadow: 0 0 12px rgba(56,189,248,.6); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+    .bar span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--blue)); box-shadow: 0 0 12px rgba(96, 165, 250,.6); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
     .bar-label { display: flex; justify-content: space-between; margin-top: 6px; font-size: .78rem; color: var(--muted); }
 
     .video-mock { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
-    .ep { position: relative; padding: 14px; border-radius: 10px; border: 1px dashed var(--line); background: rgba(7,6,15,.55); }
+    .ep { position: relative; padding: 14px; border-radius: 10px; border: 1px dashed var(--line); background: rgba(15, 17, 21,.55); }
     .ep b { display: block; color: var(--blue); font-size: .75rem; letter-spacing: 1.5px; text-transform: uppercase; }
     .ep span { display: block; margin-top: 4px; color: var(--text); }
     .ep::after { content: "🔒"; position: absolute; top: 10px; right: 12px; font-size: .9rem; opacity: .6; }

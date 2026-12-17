@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://dodojoshmc.wiki/submit">
   <meta property="og:image" content="https://dodojoshmc.wiki/images/neon_ascent_sea.jpg">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=12">
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -22,18 +22,8 @@
   {
    "@type": "BreadcrumbList",
    "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://dodojoshmc.wiki/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Submit",
-     "item": "https://dodojoshmc.wiki/submit"
-    }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dodojoshmc.wiki/" },
+    { "@type": "ListItem", "position": 2, "name": "Submit", "item": "https://dodojoshmc.wiki/submit" }
    ]
   }
  ]
@@ -79,99 +69,130 @@
   <section class="page-hero">
     <h1>Submit Your Stuff</h1>
     <p class="hero-sub">made a bo3 script, map or mod? send it in and if it's good i'll put it on the site with your name on it 🧟</p>
+    <ol class="sub-steps" aria-label="How it works">
+      <li><span>1</span><div><b>You send it</b><small>takes about 2 minutes</small></div></li>
+      <li><span>2</span><div><b>I test it</b><small>in my own map first</small></div></li>
+      <li><span>3</span><div><b>It goes up</b><small>with your name on it</small></div></li>
+    </ol>
   </section>
 
-  <main class="tools-page">
+  <main class="sub-layout">
 
-    <section>
-      <h2 class="cat-title">📋 How it works</h2>
-      <div class="guide-step">
-        <span class="num">1</span>
-        <div>
-          <h3>Fill in the form</h3>
-          <p>Tell me what it is, how to set it up, and paste the code or a link to it.</p>
+    <form class="submit-form sub-form" id="submit-form" name="submit-stuff" method="POST" action="https://dodo-downloads.dodojosh.workers.dev/submit" novalidate>
+      <p class="hidden-field"><label>Don't fill this in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="sub-progress" aria-hidden="true"><span id="sub-bar"></span></div>
+      <p class="sub-draft" id="sub-draft" hidden>✓ draft saved on this device <button type="button" id="sub-clear">clear form</button></p>
+
+      <!-- 1. TYPE -->
+      <fieldset class="sub-block" data-step>
+        <legend><span class="sub-num">1</span> What are you sending? <span class="req">*</span></legend>
+        <div class="type-grid" role="radiogroup">
+          <label class="type-card"><input type="radio" name="type" value="Script (.gsc / .csc)" required><span class="t-icon">📜</span><b>Script</b><small>.gsc / .csc</small></label>
+          <label class="type-card"><input type="radio" name="type" value="Map"><span class="t-icon">🗺️</span><b>Map</b><small>a zombies map</small></label>
+          <label class="type-card"><input type="radio" name="type" value="Mod"><span class="t-icon">🧩</span><b>Mod</b><small>works on any map</small></label>
+          <label class="type-card"><input type="radio" name="type" value="Guide / tutorial"><span class="t-icon">📘</span><b>Guide</b><small>a how-to</small></label>
+          <label class="type-card"><input type="radio" name="type" value="Error fix"><span class="t-icon">🔧</span><b>Error fix</b><small>a fix you found</small></label>
+          <label class="type-card"><input type="radio" name="type" value="Something else"><span class="t-icon">✨</span><b>Other</b><small>anything else</small></label>
         </div>
-      </div>
-      <div class="guide-step">
-        <span class="num">2</span>
-        <div>
-          <h3>I test it</h3>
-          <p>I read through everything and test it in my own map before anything goes up. Stuff that doesn't work or isn't safe won't be added.</p>
-        </div>
-      </div>
-      <div class="guide-step">
-        <span class="num">3</span>
-        <div>
-          <h3>It goes on the site with credit</h3>
-          <p>If it's added, your name goes right on it. If you put your Discord, I'll message you when it's live.</p>
-        </div>
-      </div>
-      <p class="note">prefer discord? post it in <b>#submit-a-script-or-asset</b> on the <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">NPC Opinions Zombies discord</a> instead.</p>
-    </section>
+        <p class="field-error" data-for="type">pick one of these</p>
+      </fieldset>
 
-    <section>
-      <h2 class="cat-title">📤 Send it in</h2>
-
-      <form class="submit-form" name="submit-stuff" method="POST" action="https://dodo-downloads.dodojosh.workers.dev/submit">
-        <p class="hidden-field"><label>Don't fill this in: <input name="bot-field"></label></p>
-
-        <div class="form-row two">
-          <label>What is it? <span class="req">*</span>
-            <select name="type" required>
-              <option value="">pick one...</option>
-              <option>Script (.gsc / .csc)</option>
-              <option>Map</option>
-              <option>Mod</option>
-              <option>Guide / tutorial</option>
-              <option>Error fix</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label>Name of it <span class="req">*</span>
-            <input name="title" required maxlength="80" placeholder="e.g. buyable teleporters">
-          </label>
-        </div>
-
-        <div class="form-row two">
-          <label>Credit name <span class="req">*</span>
-            <input name="credit" required maxlength="40" placeholder="the name shown on the site">
-          </label>
-          <label>Discord username <span class="opt">(optional)</span>
-            <input name="discord" maxlength="40" placeholder="so i can tell you when it's up">
-          </label>
-        </div>
-
-        <label>What does it do? <span class="req">*</span>
-          <textarea name="description" required rows="4" maxlength="1500" placeholder="explain it like you're telling a mate. what it does in game, anything cool about it"></textarea>
+      <!-- 2. ABOUT -->
+      <fieldset class="sub-block" data-step>
+        <legend><span class="sub-num">2</span> Tell me about it</legend>
+        <label>Name of it <span class="req">*</span>
+          <input name="title" required maxlength="80" placeholder="e.g. buyable teleporters">
+          <span class="field-error">give it a name</span>
         </label>
-
-        <label>How do you set it up? <span class="opt">(optional)</span>
+        <label>What does it do? <span class="req">*</span> <span class="count" data-count="description"></span>
+          <textarea name="description" required rows="4" maxlength="1500" placeholder="explain it like you're telling a mate. what it does in game, anything cool about it"></textarea>
+          <span class="field-error">say a bit about what it does</span>
+        </label>
+        <label>How do you set it up? <span class="opt">(optional)</span> <span class="count" data-count="setup"></span>
           <textarea name="setup" rows="4" maxlength="2000" placeholder="radiant kvps, what to add to the main gsc / zone file, sounds or fx it needs..."></textarea>
         </label>
+        <div class="chip-row" aria-label="Quick add to setup">
+          <span>quick add:</span>
+          <button type="button" class="chip" data-add="Zone file: scriptparsetree,scripts/zm/NAME.gsc">+ zone line</button>
+          <button type="button" class="chip" data-add="Main GSC: #using scripts\zm\NAME;  then  NAME::init();  after zm_usermap::main();">+ main gsc lines</button>
+          <button type="button" class="chip" data-add="Radiant: trigger_use with targetname NAME">+ radiant trigger</button>
+        </div>
+      </fieldset>
 
+      <!-- 3. FILES -->
+      <fieldset class="sub-block" data-step>
+        <legend><span class="sub-num">3</span> The files <span class="opt">(a link, the code, or both)</span></legend>
         <label>Link to it <span class="opt">(steam workshop, github, pastebin, google drive...)</span>
-          <input name="link" type="url" maxlength="300" placeholder="https://">
+          <input name="link" type="url" maxlength="300" placeholder="https://" inputmode="url">
+          <span class="field-error">that doesn't look like a link, it should start with https://</span>
         </label>
-
-        <label>Or paste the code here <span class="opt">(optional)</span>
-          <textarea name="code" class="code-box" rows="10" maxlength="20000" spellcheck="false" placeholder="function my_script()&#10;{&#10;    ...&#10;}"></textarea>
+        <label>Or paste the code <span class="opt">(optional)</span> <span class="count" data-count="code"></span>
+          <div class="code-drop" id="code-drop">
+            <textarea name="code" class="code-box" rows="12" maxlength="200000" spellcheck="false" placeholder="function my_script()&#10;{&#10;    ...&#10;}"></textarea>
+            <div class="drop-hint">📄 drop a .gsc / .csc file here to load it</div>
+          </div>
         </label>
+        <div class="chip-row">
+          <label class="chip chip-file">📂 load a file<input type="file" id="code-file" accept=".gsc,.csc,.gsh,.txt,.zone,.str" hidden></label>
+          <span class="form-small" id="file-note">big scripts are fine, long code gets sent to me as a file.</span>
+        </div>
+      </fieldset>
 
+      <!-- 4. YOU -->
+      <fieldset class="sub-block" data-step>
+        <legend><span class="sub-num">4</span> Who made it?</legend>
+        <div class="form-row two">
+          <label>Credit name <span class="req">*</span>
+            <input name="credit" required maxlength="40" placeholder="the name shown on the site" autocomplete="nickname">
+            <span class="field-error">what name should the credit say?</span>
+          </label>
+          <label>Discord username <span class="opt">(optional)</span>
+            <input name="discord" maxlength="40" placeholder="so i can tell you when it's up" autocomplete="off">
+          </label>
+        </div>
         <label class="check">
           <input type="checkbox" name="permission" value="yes" required>
           <span>I made this (or have permission from whoever did), and I'm ok with it going on dodojoshmc.wiki with credit. <span class="req">*</span></span>
         </label>
+        <p class="field-error" data-for="permission">tick this to send it</p>
+      </fieldset>
 
-        <p class="form-small">Heads up: what you send (including your credit name and Discord username) gets posted in <b>#submit-a-script-or-asset</b> on my Discord. Don't put passwords, emails or anything private in here. See the <a href="privacy.html">Privacy Policy</a>.</p>
+      <div class="sub-send">
+        <button class="btn sub-btn" type="submit" id="sub-btn">Send it 🚀</button>
+        <p class="form-small">what you send (including your credit name and discord username) gets posted in <b>#submit-a-script-or-asset</b> on my discord. don't put passwords, emails or anything private in here. see the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+    </form>
 
-        <button class="btn" type="submit">Send it 🚀</button>
-      </form>
-    </section>
+    <aside class="sub-side">
+      <div class="side-card">
+        <h2>✅ What gets added</h2>
+        <ul class="tick-list">
+          <li>it works, and doesn't spam errors in <code>console_mp.log</code></li>
+          <li>clear setup steps, so anyone can add it</li>
+          <li>your own work, or you've got permission</li>
+          <li>credit to anyone else whose stuff it uses</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h2>💡 Tips</h2>
+        <ul class="tick-list tips">
+          <li>add a short video or screenshots link if you can</li>
+          <li>say which maps you tested it on</li>
+          <li>not finished? send it anyway and say so</li>
+        </ul>
+      </div>
+      <div class="side-card side-discord">
+        <h2>💬 Prefer discord?</h2>
+        <p>post it in <b>#submit-a-script-or-asset</b> instead.</p>
+        <a class="btn btn-ghost btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Open the Discord</a>
+      </div>
+      <div class="side-card">
+        <h2>🧟 Need ideas?</h2>
+        <p>see the <a href="bo3-scripts.html">free scripts</a>, the <a href="community.html">community page</a> or what's <a href="coming-soon.html">coming soon</a>.</p>
+      </div>
+    </aside>
 
-    <section class="script-help">
-      <h2>🧟 Need ideas?</h2>
-      <p>Check out the <a href="bo3-scripts.html">free scripts</a> already on the site, or see what's <a href="coming-soon.html">coming soon</a>.</p>
-    </section>
   </main>
 
   <footer class="footer">
@@ -188,6 +209,7 @@
   </footer>
 
   <script src="site.js"></script>
+  <script src="submit.js"></script>
   <script src="cookie-notice.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="nav.js"></script>
