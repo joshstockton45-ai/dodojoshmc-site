@@ -1172,3 +1172,8 @@ code { background: rgba(255, 255, 255, .06); color: #e6e8ec; }
   .lc-summary { grid-template-columns: repeat(2, 1fr); }
   .lc-private { margin-left: 0; }
 }
+
+.lc-beta { display: inline-block; vertical-align: middle; font-size: .8rem; font-weight: 700; letter-spacing: 1px; padding: 3px 9px; border-radius: 6px; background: rgba(251, 191, 36, .15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, .4); }
+.lc-beta-note { max-width: 1000px; margin: 0 auto 8px; padding: 12px 16px; border-radius: 10px; background: rgba(251, 191, 36, .08); border: 1px solid rgba(251, 191, 36, .3); color: var(--text); font-size: .92rem; }
+.lc-beta-note a { color: #fbbf24; }
+@media (max-width: 1040px) { .lc-beta-note { margin: 0 20px 8px; } }
