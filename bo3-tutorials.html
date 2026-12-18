@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BO3 Mod Tools Tutorials (YouTube) - DodoJosh</title>
+  <meta name="description" content="The best Black Ops 3 mod tools tutorials on YouTube, sorted by topic: getting started, zones, doors, perks, the mystery box, weapons, lighting, GSC scripting and sounds.">
+  <meta name="keywords" content="BO3 mod tools tutorials, black ops 3 mod tools youtube, bo3 radiant tutorial, bo3 zombies map tutorial, bo3 gsc tutorial">
+  <link rel="canonical" href="https://dodojoshmc.wiki/bo3-tutorials">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DodoJosh">
+  <meta property="og:title" content="BO3 Mod Tools Tutorials">
+  <meta property="og:description" content="The best BO3 mod tools tutorials on YouTube, sorted by topic.">
+  <meta property="og:url" content="https://dodojoshmc.wiki/bo3-tutorials">
+  <meta property="og:image" content="https://dodojoshmc.wiki/images/neon_ascent_sea.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="stylesheet" href="style.css?v=21">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dodojoshmc.wiki/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "BO3 Mod Tools Tutorials",
+     "item": "https://dodojoshmc.wiki/bo3-tutorials"
+    }
+   ]
+  },
+  {
+   "@type": "CollectionPage",
+   "headline": "BO3 Mod Tools Tutorials",
+   "url": "https://dodojoshmc.wiki/bo3-tutorials",
+   "author": {
+    "@id": "https://dodojoshmc.wiki/#dodojosh"
+   },
+   "publisher": {
+    "@id": "https://dodojoshmc.wiki/#dodojosh"
+   },
+   "inLanguage": "en"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" alt="DodoJosh logo">
+      <span>DodoJosh</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#maps">Maps</a>
+      <a href="vortex-menu.html">Vortex Menu</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Downloads <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-scripts.html">Scripts<small>free gsc scripts for your map</small></a>
+          <a href="community.html">Community<small>made by the bo3 community</small></a>
+          <a href="bo3-gsc-tools.html">Tools<small>BO3 GSC Tools for Sublime</small></a>
+          <a href="submit.html">Submit<small>send in your own stuff</small></a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
+        <div class="nav-menu">
+          <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-tutorials.html" class="active">Tutorials<small>the best youtube tutorials</small></a>
+          <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
+          <a href="bo3-log-checker.html">Log Checker<small>find the error in console_mp.log</small></a>
+          <a href="bo3-custom-powerups.html">Custom Power-Ups<small>more drops + pickup fixes</small></a>
+          <a href="bo3-dev-commands.html">Dev Commands<small>test your map fast</small></a>
+          <a href="how-to-install-bo3-mods.html">How to Install Mods<small>for players</small></a>
+        </div>
+      </div>
+      <a class="nav-soon" href="coming-soon.html">Coming Soon<span class="new-dot">NEW</span></a>
+      <a class="btn btn-small" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+    <section class="page-hero">
+    <h1>BO3 Mod Tools Tutorials</h1>
+    <p class="hero-sub">the best black ops 3 mod tools videos i could find, sorted by what you're trying to make. every video belongs to its creator, so go give them a like 🧟</p>
+    <input id="tut-search" class="search" type="search" placeholder="🔍 search tutorials... (e.g. perks, zones, box)" aria-label="Search tutorials">
+    <div class="toc">
+      <a href="#start">🚀 Getting started</a>
+      <a href="#zones">🧟 Zones & zombie spawns</a>
+      <a href="#doors">🚪 Doors & debris</a>
+      <a href="#perks">🥤 Perks, power & Pack-a-Punch</a>
+      <a href="#box">🎁 Mystery box & wall buys</a>
+      <a href="#weapons">🔫 Custom weapons</a>
+      <a href="#lighting">💡 Lighting & reflections</a>
+      <a href="#scripting">📜 GSC scripting</a>
+      <a href="#sounds">🎵 Sounds & music</a>
+      <a href="#release">📤 Releasing your map</a>
+      <a href="#mine">🦤 From me</a>
+    </div>
+  </section>
+
+  <main class="tools-page">
+
+    <section>
+      <p class="tut-credit">📺 52 videos from 16 creators. these link straight to youtube, nothing's re-uploaded. <b>made one of these?</b> want yours added or taken off? ask in the <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">discord</a> or use <a href="submit.html">submit</a>, and i'll sort it.</p>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="start">🚀 Getting started</h2>
+      <p class="note tut-blurb">install the mod tools, open radiant and make your first room.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=XjPirs0Miuo" target="_blank" rel="noopener" data-q="installing mod tools &amp; radiant basics logical edits">
+          <img src="https://i.ytimg.com/vi/XjPirs0Miuo/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Installing Mod Tools &amp; Radiant Basics</b><small>Logical Edits</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=RxHn41PhRLk" target="_blank" rel="noopener" data-q="let&#x27;s build a map, ep 01: introduction &amp; setting up itsbrodes">
+          <img src="https://i.ytimg.com/vi/RxHn41PhRLk/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Let&#x27;s Build a Map, Ep 01: Introduction &amp; Setting Up</b><small>ItsBrodes</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=-qnIzbQH6PA" target="_blank" rel="noopener" data-q="introduction &amp; 101 of bo3 zombies mod tools icegrenade">
+          <img src="https://i.ytimg.com/vi/-qnIzbQH6PA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Introduction &amp; 101 of BO3 Zombies Mod Tools</b><small>IceGrenade</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=x8cMkTSgCoI" target="_blank" rel="noopener" data-q="getting started with bo3 mod tools #1 ugo aka wakka">
+          <img src="https://i.ytimg.com/vi/x8cMkTSgCoI/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Getting Started with BO3 Mod Tools #1</b><small>UGO aka Wakka</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=70GO2mL_xMU" target="_blank" rel="noopener" data-q="bo3 mod tools - mapping #1 jbird632">
+          <img src="https://i.ytimg.com/vi/70GO2mL_xMU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>BO3 Mod Tools - Mapping #1</b><small>JBird632</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=b0IxrMOIsJ4" target="_blank" rel="noopener" data-q="how to make a custom zombies map on pc uptownpapi25">
+          <img src="https://i.ytimg.com/vi/b0IxrMOIsJ4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>How to Make a Custom Zombies Map on PC</b><small>Uptownpapi25</small><span class="tut-tag">beginner</span></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="zones">🧟 Zones &amp; zombie spawns</h2>
+      <p class="note tut-blurb">player spawns, zones, zombie spawners and traversals.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=8oXyXr6HV7w" target="_blank" rel="noopener" data-q="zombie spawners &amp; zones logical edits">
+          <img src="https://i.ytimg.com/vi/8oXyXr6HV7w/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Zombie Spawners &amp; Zones</b><small>Logical Edits</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=Ht1bu0zBqWA" target="_blank" rel="noopener" data-q="tutorial 10 - zones and zombie spawners jbird632">
+          <img src="https://i.ytimg.com/vi/Ht1bu0zBqWA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Tutorial 10 - Zones and Zombie Spawners</b><small>JBird632</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=G_6N7Wk0Nmo" target="_blank" rel="noopener" data-q="player spawns &amp; start zone program115">
+          <img src="https://i.ytimg.com/vi/G_6N7Wk0Nmo/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Player Spawns &amp; Start Zone</b><small>Program115</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=mjnHMdU8-t4" target="_blank" rel="noopener" data-q="zone like treyarch icegrenade">
+          <img src="https://i.ytimg.com/vi/mjnHMdU8-t4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Zone Like Treyarch</b><small>IceGrenade</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=MzbvgZRuhsg" target="_blank" rel="noopener" data-q="multiple zones and zombie spawners graffiti designs">
+          <img src="https://i.ytimg.com/vi/MzbvgZRuhsg/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Multiple Zones and Zombie Spawners</b><small>Graffiti Designs</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=NfpDHz7p-30" target="_blank" rel="noopener" data-q="getting zombies to jump up or down ugo aka wakka">
+          <img src="https://i.ytimg.com/vi/NfpDHz7p-30/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Getting Zombies to Jump Up or Down</b><small>UGO aka Wakka</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="doors">🚪 Doors &amp; debris</h2>
+      <p class="note tut-blurb">buyable doors, electric doors and debris.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=kWDjnTf_Dh0" target="_blank" rel="noopener" data-q="doors &amp; debris logical edits">
+          <img src="https://i.ytimg.com/vi/kWDjnTf_Dh0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Doors &amp; Debris</b><small>Logical Edits</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=FZaaw01xvmA" target="_blank" rel="noopener" data-q="tutorial 9 - doors and debris jbird632">
+          <img src="https://i.ytimg.com/vi/FZaaw01xvmA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Tutorial 9 - Doors and Debris</b><small>JBird632</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=POVNi0m822I" target="_blank" rel="noopener" data-q="buyable doors, electric doors &amp; debris gam3vidz">
+          <img src="https://i.ytimg.com/vi/POVNi0m822I/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Buyable Doors, Electric Doors &amp; Debris</b><small>GAM3VIDZ</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=cmjVPt4cyl8" target="_blank" rel="noopener" data-q="let&#x27;s build a map, ep 17: doors &amp; debris itsbrodes">
+          <img src="https://i.ytimg.com/vi/cmjVPt4cyl8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Let&#x27;s Build a Map, Ep 17: Doors &amp; Debris</b><small>ItsBrodes</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=UHyW92-E2Ig" target="_blank" rel="noopener" data-q="buyable doors program115">
+          <img src="https://i.ytimg.com/vi/UHyW92-E2Ig/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Buyable Doors</b><small>Program115</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=oE6gR-jtfAc" target="_blank" rel="noopener" data-q="detailed debris walls madgaz gaming">
+          <img src="https://i.ytimg.com/vi/oE6gR-jtfAc/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Detailed Debris Walls</b><small>Madgaz Gaming</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="perks">🥤 Perks, power &amp; Pack-a-Punch</h2>
+      <p class="note tut-blurb">perk machines, the power switch, pap and custom perks.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=35D-rESvws8" target="_blank" rel="noopener" data-q="pack a punches, mystery boxes &amp; perks logical edits">
+          <img src="https://i.ytimg.com/vi/35D-rESvws8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Pack a Punches, Mystery Boxes &amp; Perks</b><small>Logical Edits</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=l6f0Wu9tZWc" target="_blank" rel="noopener" data-q="power, perks &amp; pack a punch program115">
+          <img src="https://i.ytimg.com/vi/l6f0Wu9tZWc/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Power, Perks &amp; Pack a Punch</b><small>Program115</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=dEtdqLMy1fI" target="_blank" rel="noopener" data-q="perks and weapons tutorial gam3vidz">
+          <img src="https://i.ytimg.com/vi/dEtdqLMy1fI/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Perks and Weapons Tutorial</b><small>GAM3VIDZ</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=F7GBM9uBqIY" target="_blank" rel="noopener" data-q="how to make a custom perk logical edits">
+          <img src="https://i.ytimg.com/vi/F7GBM9uBqIY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>How to Make a Custom Perk</b><small>Logical Edits</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=m_HqGZy0afs" target="_blank" rel="noopener" data-q="custom perk icons with lua logical edits">
+          <img src="https://i.ytimg.com/vi/m_HqGZy0afs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Custom Perk Icons with LUA</b><small>Logical Edits</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=o-kA9BjZu2Y" target="_blank" rel="noopener" data-q="how to change perk models graffiti designs">
+          <img src="https://i.ytimg.com/vi/o-kA9BjZu2Y/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>How to Change Perk Models</b><small>Graffiti Designs</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="box">🎁 Mystery box &amp; wall buys</h2>
+      <p class="note tut-blurb">the box, wall weapons and what the box gives you.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=Hh-L9-C9PXc" target="_blank" rel="noopener" data-q="mystery boxes program115">
+          <img src="https://i.ytimg.com/vi/Hh-L9-C9PXc/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Mystery Boxes</b><small>Program115</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=RWGcynZnI4M" target="_blank" rel="noopener" data-q="let&#x27;s build a map, ep 16: the mystery box itsbrodes">
+          <img src="https://i.ytimg.com/vi/RWGcynZnI4M/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Let&#x27;s Build a Map, Ep 16: The Mystery Box</b><small>ItsBrodes</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=NApxNIeWO4g" target="_blank" rel="noopener" data-q="wall weapons program115">
+          <img src="https://i.ytimg.com/vi/NApxNIeWO4g/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Wall Weapons</b><small>Program115</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=h6LR9kqcYUs" target="_blank" rel="noopener" data-q="customise box weapons program115">
+          <img src="https://i.ytimg.com/vi/h6LR9kqcYUs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Customise Box Weapons</b><small>Program115</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=QTByZLto0oU" target="_blank" rel="noopener" data-q="how to fix the mystery box debino">
+          <img src="https://i.ytimg.com/vi/QTByZLto0oU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>How to Fix the Mystery Box</b><small>Debino</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="weapons">🔫 Custom weapons</h2>
+      <p class="note tut-blurb">adding weapon packs to your map.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=4vat2xPKtOE" target="_blank" rel="noopener" data-q="let&#x27;s build a map, ep 20: adding custom weapons itsbrodes">
+          <img src="https://i.ytimg.com/vi/4vat2xPKtOE/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Let&#x27;s Build a Map, Ep 20: Adding Custom Weapons</b><small>ItsBrodes</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=UTUpB3Yz7nk" target="_blank" rel="noopener" data-q="adding custom weapons mr pr3stige">
+          <img src="https://i.ytimg.com/vi/UTUpB3Yz7nk/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Adding Custom Weapons</b><small>Mr Pr3stige</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=T7PZR4-lc0k" target="_blank" rel="noopener" data-q="skye&#x27;s bo1 weapons program115">
+          <img src="https://i.ytimg.com/vi/T7PZR4-lc0k/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Skye&#x27;s BO1 Weapons</b><small>Program115</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="lighting">💡 Lighting &amp; reflections</h2>
+      <p class="note tut-blurb">lights, probes and making your map look right.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=beP7zrpUCwI" target="_blank" rel="noopener" data-q="lighting basics (omni &amp; spot) program115">
+          <img src="https://i.ytimg.com/vi/beP7zrpUCwI/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Lighting Basics (Omni &amp; Spot)</b><small>Program115</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=A-9pj0nyBbA" target="_blank" rel="noopener" data-q="reflection probes program115">
+          <img src="https://i.ytimg.com/vi/A-9pj0nyBbA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Reflection Probes</b><small>Program115</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=y9ZThtHRCEQ" target="_blank" rel="noopener" data-q="let&#x27;s build a map, ep 07: reflection probes itsbrodes">
+          <img src="https://i.ytimg.com/vi/y9ZThtHRCEQ/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Let&#x27;s Build a Map, Ep 07: Reflection Probes</b><small>ItsBrodes</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=HOa08arAXlk" target="_blank" rel="noopener" data-q="lighting part 4: reflection probes verk0">
+          <img src="https://i.ytimg.com/vi/HOa08arAXlk/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Lighting Part 4: Reflection Probes</b><small>VerK0</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=yA7_oukGY9o" target="_blank" rel="noopener" data-q="fix lights / add reflection probes uptownpapi25">
+          <img src="https://i.ytimg.com/vi/yA7_oukGY9o/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Fix Lights / Add Reflection Probes</b><small>Uptownpapi25</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="scripting">📜 GSC scripting</h2>
+      <p class="note tut-blurb">learning gsc and hooking scripts up to radiant.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=1ahHTW4hhzk" target="_blank" rel="noopener" data-q="gsc scripting series part 1: the basics icegrenade">
+          <img src="https://i.ytimg.com/vi/1ahHTW4hhzk/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>GSC Scripting Series Part 1: The Basics</b><small>IceGrenade</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=3FxUlSz51K4" target="_blank" rel="noopener" data-q="script to radiant make cents">
+          <img src="https://i.ytimg.com/vi/3FxUlSz51K4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Script to Radiant</b><small>Make Cents</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=bvnmGmhldag" target="_blank" rel="noopener" data-q="scripting a purchase loop jbird632">
+          <img src="https://i.ytimg.com/vi/bvnmGmhldag/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Scripting a Purchase Loop</b><small>JBird632</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=LtVfyGui0_w" target="_blank" rel="noopener" data-q="arrays (randomised buyable power-up) program115">
+          <img src="https://i.ytimg.com/vi/LtVfyGui0_w/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Arrays (Randomised Buyable Power-Up)</b><small>Program115</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=IicbciL-0_E" target="_blank" rel="noopener" data-q="simon says program115">
+          <img src="https://i.ytimg.com/vi/IicbciL-0_E/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Simon Says</b><small>Program115</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="sounds">🎵 Sounds &amp; music</h2>
+      <p class="note tut-blurb">custom sounds, round music and music easter eggs.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=nkx06gdtpIE" target="_blank" rel="noopener" data-q="custom sounds program115">
+          <img src="https://i.ytimg.com/vi/nkx06gdtpIE/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Custom Sounds</b><small>Program115</small><span class="tut-tag">beginner</span></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=wMFiYvGHpQY" target="_blank" rel="noopener" data-q="auto triggering sounds: music / radios icegrenade">
+          <img src="https://i.ytimg.com/vi/wMFiYvGHpQY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Auto Triggering Sounds: Music / Radios</b><small>IceGrenade</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=VNSxI51tPQs" target="_blank" rel="noopener" data-q="custom round sounds graffiti designs">
+          <img src="https://i.ytimg.com/vi/VNSxI51tPQs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Custom Round Sounds</b><small>Graffiti Designs</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=Yzxf4QA3tTw" target="_blank" rel="noopener" data-q="easter egg music program115">
+          <img src="https://i.ytimg.com/vi/Yzxf4QA3tTw/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Easter Egg Music</b><small>Program115</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=P82oPI3KeG0" target="_blank" rel="noopener" data-q="adding music easter eggs jbird632">
+          <img src="https://i.ytimg.com/vi/P82oPI3KeG0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Adding Music Easter Eggs</b><small>JBird632</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=49LgjTiiOOI" target="_blank" rel="noopener" data-q="custom weapon sounds rcp">
+          <img src="https://i.ytimg.com/vi/49LgjTiiOOI/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Custom Weapon Sounds</b><small>RCP</small></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="release">📤 Releasing your map</h2>
+      <p class="note tut-blurb">preview image, loading screen and the workshop page.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=s69EBAQzZ_k" target="_blank" rel="noopener" data-q="preview image, loading screens &amp; steam workshop page logical edits">
+          <img src="https://i.ytimg.com/vi/s69EBAQzZ_k/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>Preview Image, Loading Screens &amp; Steam Workshop Page</b><small>Logical Edits</small><span class="tut-tag">beginner</span></span>
+        </a>
+      </div>
+    </section>
+    <section class="tut-cat">
+      <h2 class="cat-title" id="mine">🦤 From me</h2>
+      <p class="note tut-blurb">my own videos.</p>
+      <div class="tut-grid">
+        <a class="tut" href="https://www.youtube.com/watch?v=EWBATJ22JV8" target="_blank" rel="noopener" data-q="i made a free bo3 zombies mod menu with 177 options dodojosh">
+          <img src="https://i.ytimg.com/vi/EWBATJ22JV8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>I Made a FREE BO3 Zombies Mod Menu With 177 Options</b><small>DodoJosh</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=QBwFOpRQ76w" target="_blank" rel="noopener" data-q="i made a free website for bo3 zombies dodojosh">
+          <img src="https://i.ytimg.com/vi/QBwFOpRQ76w/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>I Made a Free Website for BO3 Zombies</b><small>DodoJosh</small></span>
+        </a>
+        <a class="tut" href="https://www.youtube.com/watch?v=heN8c7ALkOs" target="_blank" rel="noopener" data-q="i made a bo3 glass tower zombies map dodojosh">
+          <img src="https://i.ytimg.com/vi/heN8c7ALkOs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+          <span class="tut-body"><b>I Made a BO3 Glass Tower Zombies Map</b><small>DodoJosh</small></span>
+        </a>
+      </div>
+    </section>
+    <p class="note tut-none" id="tut-none" hidden>nothing found. try a shorter word, like "door" or "perk".</p>
+
+    <section class="script-help">
+      <h2>🧟 Stuck on something?</h2>
+      <p>check the <a href="bo3-mod-tools-errors.html">errors page</a>, drop your log in the <a href="bo3-log-checker.html">log checker</a>, or grab a <a href="bo3-scripts.html">free script</a>.</p>
+      <a class="btn" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Ask in the Discord</a>
+    </section>
+  </main>
+
+  <script>
+  // search: hides videos that don't match, and empty sections
+  (function () {
+    var box = document.getElementById('tut-search');
+    if (!box) return;
+    box.addEventListener('input', function () {
+      var q = box.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      var any = false;
+      document.querySelectorAll('.tut-cat').forEach(function (sec) {
+        var head = sec.querySelector('h2').textContent.toLowerCase();
+        var shown = 0;
+        sec.querySelectorAll('.tut').forEach(function (a) {
+          var text = a.getAttribute('data-q') + ' ' + head;
+          var ok = q.every(function (w) { return text.indexOf(w) !== -1; });
+          a.hidden = !ok;
+          if (ok) shown++;
+        });
+        sec.hidden = !shown;
+        if (shown) any = true;
+      });
+      document.getElementById('tut-none').hidden = any;
+    });
+  })();
+  </script>
+
+<footer class="footer">
+    <nav class="footer-links">
+      <a href="how-to-install-bo3-mods.html">How to install BO3 mods</a>
+      <a href="coming-soon.html">Coming soon</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html#takedown">Takedown requests</a>
+      <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <p>© 2026 DodoJosh · NPC Opinions Zombies</p>
+    <p class="small">Independent creator site. Not made by, endorsed by or connected to Activision or Treyarch. Call of Duty and Black Ops are trademarks of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="cookie-notice.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="nav.js"></script>
+</body>
+</html>

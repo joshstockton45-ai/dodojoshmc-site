@@ -14,55 +14,143 @@
   <meta property="og:url" content="https://dodojoshmc.wiki/coming-soon">
   <meta property="og:image" content="https://dodojoshmc.wiki/images/neon_ascent_sea.jpg">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=21">
   <style>
     /* ===== COMING SOON (this page only) ===== */
-    .soon-hero { position: relative; overflow: hidden; text-align: center; padding: 90px 5vw 50px; }
-    /* soft glow behind the title, drawn once (the old spinning blurred one lagged phones) */
-    .soon-hero { background: var(--bg-alt); border-bottom: 1px solid var(--line); margin-bottom: 30px; }
-    .soon-title {
-      font-family: var(--head); font-size: clamp(2.8rem, 9vw, 5.5rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; margin: 0;
-      color: #fff;
-    }
-    .soon-kicker { display: inline-block; margin-bottom: 18px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--blue); font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; background: rgba(45, 212, 191,.06); }
-    .soon-kicker .dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--green); animation: soon-pulse 1.6s ease-in-out infinite; vertical-align: middle; }
+    .soon-hero { position: relative; overflow: hidden; text-align: center; padding: 80px 5vw 56px; border-bottom: 1px solid var(--line); margin-bottom: 30px;
+      background: linear-gradient(180deg, rgba(13,9,24,.55), rgba(13,9,24,.92) 75%, var(--bg)), url('images/neon_ascent_sea.jpg') center 30% / cover no-repeat; }
+    .soon-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--rainbow); }
+    .soon-hero-inner { position: relative; max-width: 820px; margin: 0 auto; }
+    .soon-title { font-family: var(--head); font-size: clamp(2.8rem, 9vw, 5.5rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; margin: 0;
+      background: linear-gradient(90deg, #fff 20%, var(--perk-pap) 50%, var(--purple) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .soon-kicker { display: inline-block; margin-bottom: 18px; padding: 6px 16px; border: 1px solid rgba(45,212,191,.45); border-radius: 999px; color: var(--blue); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; background: rgba(13,9,24,.6); }
+    .soon-kicker .dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: soon-pulse 1.6s ease-in-out infinite; vertical-align: middle; }
     @keyframes soon-pulse { 50% { opacity: .25; } }
-    .soon-type { min-height: 1.6em; margin: 22px auto 0; font-size: 1.25rem; color: var(--text); }
+    .soon-type { min-height: 1.6em; margin: 18px auto 0; font-size: 1.2rem; color: var(--text); font-family: var(--mono); }
     .soon-type .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 3px; background: var(--blue); vertical-align: text-bottom; animation: soon-pulse 1s steps(1) infinite; }
 
-    .soon-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; }
-    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border: 1px solid; }
-    .tag-progress { color: var(--green); border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.08); }
-    .tag-planned { color: var(--blue); border-color: rgba(45, 212, 191,.45); background: rgba(45, 212, 191,.08); }
-    .tag-idea { color: var(--pink); border-color: rgba(153, 246, 228,.45); background: rgba(153, 246, 228,.08); }
+    .soon-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .soon-stats .st { display: flex; align-items: baseline; gap: 8px; padding: 10px 18px; border-radius: 10px; background: rgba(13,9,24,.7); border: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .soon-stats .st:hover { text-decoration: none; border-color: currentColor; }
+    .soon-stats b { font-size: 1.6rem; line-height: 1; }
+    .st-now b { color: var(--green); } .st-next b { color: var(--perk-revive); } .st-idea b { color: var(--perk-tap); }
 
-    .soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .soon-card { position: relative; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: transform .2s, border-color .2s; overflow: hidden; }
-    .soon-card:hover { transform: translateY(-3px); border-color: var(--line-hi); }
-    .soon-card .icon { font-size: 2rem; }
-    .soon-card h3 { margin: 12px 0 8px; font-size: 1.2rem; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border: 1px solid; }
+    .tag-progress { color: var(--green); border-color: rgba(74,222,128,.45); background: rgba(74,222,128,.08); }
+    .tag-planned { color: var(--perk-revive); border-color: rgba(96,165,250,.45); background: rgba(96,165,250,.08); }
+    .tag-idea { color: var(--perk-tap); border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.08); }
+
+    .dropped { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .drop { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--green); color: var(--text); }
+    .drop:hover { text-decoration: none; background: var(--card-hover); border-color: var(--green); }
+    .drop > span { font-size: 1.6rem; }
+    .drop b { display: block; font-size: .95rem; }
+    .drop small { color: var(--muted); font-size: .8rem; }
+
+    .soon-card { position: relative; display: block; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: transform .2s, border-color .2s; color: var(--text); }
+    .soon-card:hover { transform: translateY(-3px); border-color: var(--line-hi); text-decoration: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .big-ico { font-size: 1.8rem; line-height: 1; }
+    .soon-card h3 { margin: 12px 0 8px; font-size: 1.15rem; }
     .soon-card p { margin: 0 0 14px; color: var(--muted); }
-    .soon-card ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); }
-    .soon-card li { margin: 4px 0; }
-    .soon-card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(45, 212, 191,.16), rgba(45, 212, 191,.08)), var(--card); border-color: rgba(45, 212, 191,.55); }
-    .bar { height: 8px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; border: 1px solid var(--line); }
-    .bar span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--accent-2)); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
-    .bar-label { display: flex; justify-content: space-between; margin-top: 6px; font-size: .78rem; color: var(--muted); }
+    .soon-card.featured { background: linear-gradient(135deg, rgba(167,139,250,.16), rgba(45,212,191,.10) 60%, rgba(96,165,250,.10)), var(--card); border-color: rgba(167,139,250,.5); }
+    .soon-card.featured h3 { font-size: 1.45rem; }
+    .chips-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 16px; padding: 0; }
+    .chips-list li { padding: 3px 10px; border-radius: 999px; font-size: .8rem; background: var(--bg-alt); border: 1px solid var(--line); color: var(--text); }
+    .count-line { font-size: .9rem; } .count-line b { color: var(--green); font-size: 1.2rem; }
 
-    .video-mock { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
-    .ep { position: relative; padding: 14px; border-radius: 10px; border: 1px dashed var(--line); background: rgba(20, 21, 23,.55); }
-    .ep b { display: block; color: var(--blue); font-size: .75rem; letter-spacing: 1.5px; text-transform: uppercase; }
-    .ep span { display: block; margin-top: 4px; color: var(--text); }
-    .ep::after { content: "🔒"; position: absolute; top: 10px; right: 12px; font-size: .9rem; opacity: .6; }
+    .eps { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; counter-reset: none; }
+    .eps li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(13,9,24,.55); border: 1px dashed var(--line); }
+    .eps b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #0f1012; font-size: .9rem; background: var(--perk-pap); }
+    .eps li:nth-child(2) b { background: var(--perk-revive); } .eps li:nth-child(3) b { background: var(--perk-speed); }
+    .eps li:nth-child(4) b { background: var(--perk-jugg); color: #fff; } .eps li:nth-child(5) b { background: var(--perk-tap); } .eps li:nth-child(6) b { background: var(--purple); }
 
-    .soon-cta { text-align: center; padding: 40px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); }
+    .stages { list-style: none; display: flex; padding: 0; margin: 0; gap: 4px; }
+    .stages li { flex: 1; text-align: center; font-size: .7rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); padding-top: 9px; position: relative; }
+    .stages li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--line); }
+    .stages li.done { color: var(--green); } .stages li.done::before { background: var(--green); border-color: var(--green); }
+    .stages li.now { color: var(--text); } .stages li.now::before { background: linear-gradient(90deg, var(--green), var(--perk-revive)); border-color: transparent; animation: soon-pulse 1.8s ease-in-out infinite; }
+
+    .board { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px; align-items: start; }
+    .col { display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); border-top: 4px solid; scroll-margin-top: 80px; }
+    .col-now { border-top-color: var(--green); } .col-next { border-top-color: var(--perk-revive); } .col-idea { border-top-color: var(--perk-tap); }
+    .col-title { display: flex; align-items: center; gap: 10px; margin: 4px 4px 2px; font-size: 1.05rem; }
+    .col-title::after { display: none; }
+    .pip { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+    .col-now .pip { color: var(--green); box-shadow: 0 0 8px var(--green); } .col-next .pip { color: var(--perk-revive); } .col-idea .pip { color: var(--perk-tap); }
+    .your-idea { border-style: dashed; border-color: rgba(251,191,36,.5); text-align: left; }
+    .your-idea:hover { border-color: var(--perk-tap); }
+    .your-idea .link-arrow { color: var(--perk-tap); font-weight: 600; }
+
+    .soon-cta { text-align: center; padding: 40px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); position: relative; overflow: hidden; }
+    .soon-cta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--rainbow); }
     .soon-cta h2 { margin-top: 0; }
     .soon-cta .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
     .soon-note { margin-top: 14px; font-size: .85rem; color: var(--muted); }
 
+    /* aether glow on the board */
+    .col { background: linear-gradient(180deg, rgba(167,139,250,.08), transparent 40%), var(--bg-alt); box-shadow: 0 10px 30px -18px rgba(167,139,250,.6); }
+    .col-now { box-shadow: 0 10px 30px -18px rgba(74,222,128,.55); }
+    .col-next { box-shadow: 0 10px 30px -18px rgba(96,165,250,.55); }
+    .col-idea { box-shadow: 0 10px 30px -18px rgba(251,191,36,.5); }
+    .soon-title { filter: drop-shadow(0 0 24px rgba(167,139,250,.45)); }
+    .soon-card.featured { box-shadow: 0 14px 40px -20px rgba(167,139,250,.8); }
+    .drop:nth-child(2) { border-left-color: var(--perk-pap); } .drop:nth-child(3) { border-left-color: var(--perk-revive); } .drop:nth-child(4) { border-left-color: var(--perk-tap); }
+
+    /* spotlight */
+    .spotlight { position: relative; overflow: hidden; padding: 34px 34px 30px; margin-bottom: 40px; border-radius: 16px; border: 1px solid transparent;
+      background: linear-gradient(var(--card), var(--card)) padding-box, var(--rainbow) border-box; box-shadow: 0 20px 60px -30px rgba(167,139,250,.9); }
+    .spot-glow { position: absolute; inset: -40% -10% auto auto; width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(248,113,113,.18), rgba(251,191,36,.12) 30%, rgba(96,165,250,.10) 55%, transparent 70%); pointer-events: none; }
+    .spot-head { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .spot-kicker { padding: 5px 14px; border-radius: 999px; font-size: .78rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #1a1030; background: var(--rainbow); }
+    .spot-stages { width: 280px; max-width: 100%; }
+    .spot-title { position: relative; margin: 16px 0 6px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; border: 0; padding: 0;
+      background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+    .spot-title::after { display: none; }
+    .spot-sub { position: relative; max-width: 640px; color: var(--muted); font-size: 1.05rem; }
+    .spot-feats { position: relative; list-style: none; padding: 0; margin: 22px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .spot-feats li { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "i b" "i s"; column-gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: rgba(13,9,24,.55); border: 1px solid var(--line); }
+    .spot-feats span { grid-area: i; font-size: 1.5rem; }
+    .spot-feats b { grid-area: b; font-size: .92rem; text-transform: capitalize; }
+    .spot-feats small { grid-area: s; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+    .spot-btns { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* filter */
+    .soon-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 16px; }
+    .soon-filter button { font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; padding: 7px 14px; border-radius: 999px; color: var(--muted); background: var(--card); border: 1px solid var(--line); transition: border-color .15s, color .15s; }
+    .soon-filter button:hover { color: var(--text); border-color: var(--line-hi); }
+    .soon-filter button.on { color: #1a1030; background: linear-gradient(90deg, #2dd4bf, #a78bfa); border-color: transparent; }
+    .soon-card[hidden] { display: none; }
+    .col-empty { margin: 4px; padding: 14px; border-radius: 8px; border: 1px dashed var(--line); color: var(--muted); font-size: .85rem; text-align: center; }
+
+    /* series + faq */
+    .series-wrap { margin-top: 40px; }
+    .series-note { font-size: .8rem; color: var(--muted); }
+    .soon-faq { margin-top: 40px; }
+    .soon-faq details { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    .soon-faq summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+    .soon-faq summary::-webkit-details-marker { display: none; }
+    .soon-faq summary::after { content: "+"; color: var(--purple); font-size: 1.2rem; line-height: 1; }
+    .soon-faq details[open] summary::after { content: "−"; }
+    .soon-faq details[open] { border-color: var(--line-hi); }
+    .soon-faq details p { padding: 0 18px 16px; color: var(--muted); margin: 0; }
+    @media (max-width: 600px) { .spotlight { padding: 24px 18px; } }
+
+    /* ---- board as full-width rows (columns squashed the cards) ---- */
+    .board { display: flex; flex-direction: column; gap: 22px; }
+    .col { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; align-items: start; padding: 18px; }
+    .col > .col-title, .col > .col-empty { grid-column: 1 / -1; }
+    .col .soon-card { height: 100%; display: flex; flex-direction: column; }
+    .col .soon-card > .stages, .col .soon-card > .count-line, .col .soon-card > .link-arrow { margin-top: auto; }
+    .col .soon-card > p:last-of-type { margin-bottom: 14px; }
+    .eps { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+    .spot-feats { grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); }
+    .soon-card, .spotlight, .col { min-width: 0; }
+    .soon-card h3 { overflow-wrap: anywhere; }
+
     @media (prefers-reduced-motion: reduce) {
-      .soon-kicker .dot, .soon-type .caret { animation: none; }
-      .bar span { transition: none; }
+      .soon-kicker .dot, .soon-type .caret, .stages li.now::before { animation: none; }
     }
   </style>
   <script type="application/ld+json">
@@ -115,6 +203,7 @@
         <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Learn <span class="caret">▾</span></button>
         <div class="nav-menu">
           <a href="bo3-mod-tools-guide.html">Mod Tools Guide<small>start making your own map</small></a>
+          <a href="bo3-tutorials.html">Tutorials<small>the best youtube tutorials</small></a>
           <a href="bo3-mod-tools-errors.html">Fix Errors<small>common link + compile errors</small></a>
           <a href="bo3-log-checker.html">Log Checker<small>find the error in console_mp.log</small></a>
           <a href="bo3-custom-powerups.html">Custom Power-Ups<small>more drops + pickup fixes</small></a>
@@ -128,97 +217,170 @@
   </header>
 
   <section class="soon-hero">
-    <span class="soon-kicker"><span class="dot"></span>work in progress</span>
-    <h1 class="soon-title">COMING SOON</h1>
-    <p class="hero-sub">this site is just getting started. here's what i'm working on next for bo3 zombies 🧟</p>
-    <p class="soon-type" aria-live="polite"><span id="typed"></span><span class="caret"></span></p>
-    <div class="soon-legend">
-      <span class="tag tag-progress">● in progress</span>
-      <span class="tag tag-planned">● planned</span>
-      <span class="tag tag-idea">● idea</span>
+    <div class="soon-hero-inner">
+      <span class="soon-kicker"><span class="dot"></span>roadmap · updated dec 2026</span>
+      <h1 class="soon-title">COMING SOON</h1>
+      <p class="hero-sub">everything i'm making next for bo3 zombies. it's all free when it drops 🧟</p>
+      <p class="soon-type" aria-live="polite"><span id="typed"></span><span class="caret"></span></p>
+      <div class="soon-stats">
+        <a href="#now" class="st st-now"><b id="n-now">5</b>being made now</a>
+        <a href="#next" class="st st-next"><b id="n-next">2</b>up next</a>
+        <a href="#ideas" class="st st-idea"><b id="n-idea">1</b><span id="n-idea-w">idea</span></a>
+      </div>
     </div>
   </section>
 
   <main class="tools-page">
 
-    <section>
-      <div class="soon-grid">
+    <section class="spotlight reveal">
+      <div class="spot-glow" aria-hidden="true"></div>
+      <div class="spot-head">
+        <span class="spot-kicker">🔨 next drop</span>
+        <ol class="stages spot-stages"><li class="done">plan</li><li class="done">build</li><li class="now">test</li><li>out</li></ol>
+      </div>
+      <h2 class="spot-title">The Rainbow Spire</h2>
+      <p class="spot-sub">my next map, and it's a hard one. a rainbow tower where doors cost more, zombies come from more places and panzers join in.</p>
+      <ul class="spot-feats">
+        <li><span>🧟</span><b>more spawns</b><small>zombies come from everywhere</small></li>
+        <li><span>🤖</span><b>panzers</b><small>mechz join the fight</small></li>
+        <li><span>🎁</span><b>moving box</b><small>the box moves between spots near the perks</small></li>
+        <li><span>🔫</span><b>wall buys</b><small>guns to buy off the walls</small></li>
+        <li><span>🚪</span><b>pricey doors</b><small>every door costs more than normal</small></li>
+        <li><span>🥤</span><b>perks</b><small>you will need them</small></li>
+      </ul>
+      <div class="spot-btns">
+        <a class="btn" href="https://steamcommunity.com/profiles/76561199541151757/myworkshopfiles/" target="_blank" rel="noopener">Follow me on the Workshop</a>
+        <a class="btn btn-ghost" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">Get pinged when it's out</a>
+      </div>
+    </section>
 
-        <article class="soon-card featured reveal">
-          <span class="tag tag-planned">● planned</span>
-          <div class="icon" style="margin-top:14px">🎬</div>
-          <h3>How to make a BO3 zombies map - video series</h3>
-          <p>a full youtube series going from an empty map to a playable custom zombies map, step by step. no skipping the boring bits that actually break your map.</p>
-          <div class="video-mock">
-            <div class="ep"><b>ep 1</b><span>installing mod tools + your first map</span></div>
-            <div class="ep"><b>ep 2</b><span>radiant basics, brushes and the grid</span></div>
-            <div class="ep"><b>ep 3</b><span>zones, spawners and doors</span></div>
-            <div class="ep"><b>ep 4</b><span>perks, the box and wall buys</span></div>
-            <div class="ep"><b>ep 5</b><span>pack-a-punch and power</span></div>
-            <div class="ep"><b>ep 6</b><span>lighting, compiling and publishing</span></div>
-          </div>
-          <div class="bar"><span data-w="15"></span></div>
-          <div class="bar-label"><span>planning the episodes</span><span>15%</span></div>
+    <section class="reveal">
+      <h2 class="cat-title">✅ Just dropped</h2>
+      <div class="dropped">
+        <a class="drop" href="vortex-menu.html"><span>🌀</span><div><b>Vortex Menu v1.6.0</b><small>new look, mystery box page, headshots only</small></div></a>
+        <a class="drop" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847714620" target="_blank" rel="noopener"><span>🎲</span><div><b>Tower of Pain 2: Neon Ascent</b><small>40 floors, one way up</small></div></a>
+        <a class="drop" href="bo3-tutorials.html"><span>📺</span><div><b>Tutorials page</b><small>the best bo3 modding videos by topic</small></div></a>
+        <a class="drop" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener"><span>🤖</span><div><b>Log checker bot</b><small>drop your console_mp.log in the discord</small></div></a>
+      </div>
+    </section>
+
+
+    <div class="soon-filter reveal" role="group" aria-label="Show">
+      <button type="button" class="on" data-f="all">All</button>
+      <button type="button" data-f="map">🗺️ Maps</button>
+      <button type="button" data-f="mod">🧩 Mods</button>
+      <button type="button" data-f="guide">📜 Scripts + guides</button>
+      <button type="button" data-f="video">🎬 Videos</button>
+    </div>
+
+    <section class="board">
+
+      <div class="col col-now" id="now">
+        <h2 class="col-title"><span class="pip"></span>Working on now</h2>
+        <p class="col-empty" hidden>nothing like that being made right now.</p>
+
+        <article class="soon-card reveal" data-type="map">
+          <div class="card-top"><span class="tag tag-progress">● in progress</span><span class="big-ico">🌈</span></div>
+          <h3>The Rainbow Spire (new map)</h3>
+          <p>a new hard tower map. more zombie spawns, panzers, pricier doors, wall buys and a mystery box that moves around near the perks.</p>
+          <ol class="stages"><li class="done">plan</li><li class="done">build</li><li class="now">test</li><li>out</li></ol>
         </article>
 
-        <article class="soon-card reveal">
-          <span class="tag tag-progress">● in progress</span>
-          <div class="icon" style="margin-top:14px">📜</div>
+        <article class="soon-card reveal" data-type="mod">
+          <div class="card-top"><span class="tag tag-progress">● in progress</span><span class="big-ico">🖥️</span></div>
+          <h3>Dodo HUD (new mod)</h3>
+          <p>a whole new hud for bo3 zombies. weapon name, ammo, grenade icons, points and a new scoreboard. works on any map.</p>
+          <ol class="stages"><li class="done">plan</li><li class="done">build</li><li class="now">test</li><li>out</li></ol>
+        </article>
+
+        <article class="soon-card reveal" data-type="guide">
+          <div class="card-top"><span class="tag tag-progress">● in progress</span><span class="big-ico">📜</span></div>
           <h3>More free scripts</h3>
-          <p>more gsc scripts pulled out of my own maps, cleaned up with setup steps at the top.</p>
-          <ul>
-            <li>the dice system from tower of pain</li>
-            <li>buyable traps</li>
-            <li>quick restart</li>
-            <li>ammo boxes</li>
-          </ul>
-          <div class="bar"><span data-w="40"></span></div>
-          <div class="bar-label"><span>cleaning them up</span><span>40%</span></div>
+          <p>gsc scripts pulled out of my own maps, cleaned up with setup steps at the top.</p>
+          <ul class="chips-list"><li>dice system</li><li>buyable traps</li><li>quick restart</li><li>ammo boxes</li></ul>
+          <ol class="stages"><li class="done">plan</li><li class="now">build</li><li>test</li><li>out</li></ol>
         </article>
 
-        <article class="soon-card reveal">
-          <span class="tag tag-progress">● in progress</span>
-          <div class="icon" style="margin-top:14px">🔧</div>
-          <h3>More mod tools error fixes</h3>
-          <p>every time i hit a new error making a map, the fix goes on the <a href="bo3-mod-tools-errors.html">errors page</a>. got one i haven't covered? send it in the discord.</p>
-          <div class="bar"><span data-w="60"></span></div>
-          <div class="bar-label"><span>21 fixes so far</span><span>always growing</span></div>
-        </article>
-
-        <article class="soon-card reveal">
-          <span class="tag tag-planned">● planned</span>
-          <div class="icon" style="margin-top:14px">🛠️</div>
-          <h3>Step-by-step written guides</h3>
-          <p>written versions of the video series, so you can copy and paste as you go.</p>
-          <ul>
-            <li>adding custom perks and power-ups</li>
-            <li>making a custom mystery box</li>
-            <li>easter egg and quest steps</li>
-            <li>making your map run smoother</li>
-          </ul>
-          <div class="bar"><span data-w="10"></span></div>
-          <div class="bar-label"><span>writing</span><span>10%</span></div>
-        </article>
-
-        <article class="soon-card reveal">
-          <span class="tag tag-progress">● in progress</span>
-          <div class="icon" style="margin-top:14px">🌀</div>
+        <article class="soon-card reveal" data-type="mod">
+          <div class="card-top"><span class="tag tag-progress">● in progress</span><span class="big-ico">🌀</span></div>
           <h3>Vortex Menu updates</h3>
           <p>more options and fixes for the <a href="vortex-menu.html">mod menu</a>. most new stuff comes from your ideas in the discord.</p>
-          <div class="bar"><span data-w="30"></span></div>
-          <div class="bar-label"><span>next update</span><span>30%</span></div>
+          <ol class="stages"><li class="done">plan</li><li class="now">build</li><li>test</li><li>out</li></ol>
         </article>
 
-        <article class="soon-card reveal">
-          <span class="tag tag-idea">● idea</span>
-          <div class="icon" style="margin-top:14px">🗼</div>
-          <h3>New maps (tower of pain 3?)</h3>
-          <p>more maps are coming. want a part 3 of tower of pain? say so in the discord or the workshop discussions and i'll start it.</p>
-          <div class="bar"><span data-w="5"></span></div>
-          <div class="bar-label"><span>waiting on your votes</span><span>👀</span></div>
+        <article class="soon-card reveal" data-type="guide">
+          <div class="card-top"><span class="tag tag-progress">● always</span><span class="big-ico">🔧</span></div>
+          <h3>More error fixes</h3>
+          <p>every new error i hit goes on the <a href="bo3-mod-tools-errors.html">errors page</a>. got one i haven't covered? send it in the discord.</p>
+          <p class="count-line"><b>21</b> fixes so far and counting</p>
         </article>
-
       </div>
+
+      <div class="col col-next" id="next">
+        <h2 class="col-title"><span class="pip"></span>Up next</h2>
+        <p class="col-empty" hidden>nothing like that up next yet.</p>
+
+        <article class="soon-card reveal" data-type="video">
+          <div class="card-top"><span class="tag tag-planned">● planned</span><span class="big-ico">🎬</span></div>
+          <h3>Map making video series</h3>
+          <p>the 6 episodes up top. recording starts once the rainbow spire is out.</p>
+          <ol class="stages"><li class="now">plan</li><li>record</li><li>edit</li><li>out</li></ol>
+        </article>
+
+        <article class="soon-card reveal" data-type="guide">
+          <div class="card-top"><span class="tag tag-planned">● planned</span><span class="big-ico">🛠️</span></div>
+          <h3>Written step-by-step guides</h3>
+          <p>written versions of the videos, so you can copy and paste as you go.</p>
+          <ul class="chips-list"><li>custom perks + power-ups</li><li>custom mystery box</li><li>easter egg steps</li><li>smoother maps</li></ul>
+          <ol class="stages"><li class="now">plan</li><li>write</li><li>check</li><li>out</li></ol>
+        </article>
+      </div>
+
+      <div class="col col-idea" id="ideas">
+        <h2 class="col-title"><span class="pip"></span>Ideas</h2>
+        <p class="col-empty" hidden>no ideas like that yet. got one?</p>
+
+        <article class="soon-card reveal" data-type="map">
+          <div class="card-top"><span class="tag tag-idea">● idea</span><span class="big-ico">🗼</span></div>
+          <h3>Tower of Pain 3?</h3>
+          <p>want a part 3? say so in the discord or the workshop discussions and i'll start it.</p>
+          <p class="count-line">waiting on your votes 👀</p>
+        </article>
+
+        <a class="soon-card your-idea reveal" href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">
+          <span class="big-ico">💡</span>
+          <h3>your idea here</h3>
+          <p>a map, a script, a menu option, a guide. tell me what you want next and the best ones end up on this board.</p>
+          <span class="link-arrow">pitch it in the discord →</span>
+        </a>
+      </div>
+
+    </section>
+
+    <section class="series-wrap">
+      <article class="soon-card featured reveal">
+        <div class="card-top"><span class="tag tag-planned">● up next</span><span class="series-note">6 episodes · free on youtube</span></div>
+        <h3>🎬 How to make a BO3 zombies map - video series</h3>
+        <p>a full youtube series going from an empty map to a playable custom zombies map, step by step. no skipping the boring bits that actually break your map.</p>
+        <ol class="eps">
+          <li><b>1</b><span>installing mod tools + your first map</span></li>
+          <li><b>2</b><span>radiant basics, brushes and the grid</span></li>
+          <li><b>3</b><span>zones, spawners and doors</span></li>
+          <li><b>4</b><span>perks, the box and wall buys</span></li>
+          <li><b>5</b><span>pack-a-punch and power</span></li>
+          <li><b>6</b><span>lighting, compiling and publishing</span></li>
+        </ol>
+        <ol class="stages"><li class="now">plan</li><li>record</li><li>edit</li><li>out</li></ol>
+      </article>
+    </section>
+
+    <section class="soon-faq reveal">
+      <h2 class="cat-title">❓ Questions</h2>
+      <details><summary>when is the rainbow spire out?</summary><p>when it's tested and doesn't break. i'd rather it comes out a bit later than drop a map that crashes. the release gets posted in the <a href="https://discord.gg/n7GQNJKSKA" target="_blank" rel="noopener">discord</a> first.</p></details>
+      <details><summary>will all of this be free?</summary><p>yes. every map, mod, script and video here is free, same as everything else on the site.</p></details>
+      <details><summary>can i help test stuff?</summary><p>ask in the discord. testers get to play things early and find the bugs before everyone else does.</p></details>
+      <details><summary>can i ask for a map, script or menu option?</summary><p>yes, that's where most of the ideas on this board come from. post it in the discord or <a href="submit.html">send it in here</a>.</p></details>
+      <details><summary>why does it say "test" and not a percent?</summary><p>percentages were guesses. plan → build → test → out is where it really is.</p></details>
     </section>
 
     <section class="soon-cta reveal">
@@ -251,7 +413,7 @@
   <script>
     // typing line
     (function () {
-      var lines = ["how to make a bo3 zombies map videos 🎬", "more free gsc scripts 📜", "more mod tools error fixes 🔧", "vortex menu updates 🌀", "new maps... tower of pain 3? 🗼"];
+      var lines = ["the rainbow spire, my next map 🌈", "dodo hud, a new hud mod 🖥️", "how to make a bo3 zombies map videos 🎬", "more free gsc scripts 📜", "vortex menu updates 🌀", "tower of pain 3? 🗼"];
       var el = document.getElementById("typed");
       if (!el) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = lines[0]; return; }
@@ -266,15 +428,34 @@
         else { del = false; i = (i + 1) % lines.length; setTimeout(tick, 300); }
       })();
     })();
-    // fill progress bars when they scroll into view
+    // filter the board by type
     (function () {
-      var bars = document.querySelectorAll(".bar span[data-w]");
-      function fill(b) { b.style.width = b.getAttribute("data-w") + "%"; }
-      if (!("IntersectionObserver" in window)) { bars.forEach(fill); return; }
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { fill(e.target); io.unobserve(e.target); } });
-      }, { threshold: 0.4 });
-      bars.forEach(function (b) { io.observe(b); });
+      var btns = document.querySelectorAll(".soon-filter button");
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var f = b.getAttribute("data-f");
+          btns.forEach(function (x) { x.classList.toggle("on", x === b); });
+          document.querySelectorAll(".board .col").forEach(function (col) {
+            var shown = 0;
+            col.querySelectorAll(".soon-card[data-type]").forEach(function (c) {
+              var ok = f === "all" || c.getAttribute("data-type") === f;
+              c.hidden = !ok; if (ok) shown++;
+            });
+            var empty = col.querySelector(".col-empty");
+            if (empty) empty.hidden = shown > 0 || col.querySelector(".your-idea") !== null;
+          });
+        });
+      });
+    })();
+    // count the cards in each column so the numbers up top stay right
+    (function () {
+      [["now", "n-now"], ["next", "n-next"], ["ideas", "n-idea"]].forEach(function (p) {
+        var col = document.getElementById(p[0]), out = document.getElementById(p[1]);
+        if (!col || !out) return;
+        var n = col.querySelectorAll(".soon-card:not(.your-idea)").length;
+        out.textContent = n;
+        if (p[0] === "ideas") document.getElementById("n-idea-w").textContent = n === 1 ? "idea" : "ideas";
+      });
     })();
   </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6f3d2af6c3f04b00b96c6ff5da7c0466"}'></script><!-- End Cloudflare Web Analytics -->
